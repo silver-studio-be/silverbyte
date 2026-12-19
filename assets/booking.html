@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SilverByte | Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#183831;font:16px/1.5 system-ui,sans-serif}
+header,main,footer{max-width:1020px;margin:auto;padding:20px 5%}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c9cabc}a{color:inherit;text-underline-offset:4px}header b{font-size:20px;letter-spacing:-.7px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #b2b9ae;padding:12px 16px;border-radius:12px}
+button:hover{border-color:currentColor}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #a34a24;outline-offset:3px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 24px}nav button{padding:10px 15px;border-radius:50px}
+[aria-pressed=true],.action{background:#173f35;color:white;border-color:#173f35}
+article{display:grid;grid-template-columns:42% 1fr;border-radius:24px;overflow:hidden;background:#fffef9;box-shadow:0 12px 38px #12382a0b}
+aside{position:relative;overflow:hidden;background:#143d34;color:#f8eaca;display:flex;flex-direction:column;justify-content:space-between;padding:32px}
+aside svg{width:125%;align-self:center;transform:rotate(-12deg)}aside strong,h1{font:normal clamp(34px,4vw,48px)/1.07 Georgia,serif;letter-spacing:-1px}
+small{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:650}section{padding:clamp(22px,4vw,46px)}
+h1{margin:14px 0}p{margin:8px 0 20px}section p,footer{color:#4b625c}.choices{display:grid;gap:10px}
+.choices button{font-weight:600;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px}
+.choices button:after{content:'→';font-size:20px}output{display:block;background:#f4eedc;border-radius:12px;padding:16px;margin-top:18px;min-height:84px}
+output:empty{display:none}footer{font-size:14px}footer a{color:#143d34;font-weight:bold}
+@media(max-width:680px){article{display:block}aside{min-height:138px;padding:22px}aside svg{position:absolute;width:175px;right:-42px;top:-8px}aside strong{font-size:32px;max-width:58%}aside small{font-size:10px;max-width:55%}nav button{font-size:14px;padding:10px}header{font-size:13px}header b{font-size:17px}main{padding-top:12px}h1{font-size:31px}}
+</style>
+<header><b>SilverByte</b><span id="label"></span><select aria-label="Language"><option value="nl">NL</option><option value="en">EN</option><option value="fr">FR</option></select></header>
+<main>
+<nav></nav>
+<article>
+<aside><strong></strong>
+<svg viewBox="0 0 320 320" aria-hidden="true">
+<defs>
+<path id="petal" d="M0 -7 Q-43 -91 0 -140 Q43 -91 0 -7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<g id="pair"><use href="#petal"/><use href="#petal" transform="rotate(15)"/></g>
+<g id="fan"><use href="#pair"/><use href="#pair" transform="rotate(30)"/><use href="#pair" transform="rotate(60)"/></g>
+</defs>
+<g transform="translate(160 160)"><circle r="152" stroke="currentColor" fill="none"/><use href="#fan"/><use href="#fan" transform="rotate(90)"/><use href="#fan" transform="rotate(180)"/><use href="#fan" transform="rotate(270)"/><circle r="34" fill="#e99a5c"/><circle r="28" fill="none" stroke="#173f35"/></g>
+</svg>
+<small></small></aside>
+<section><small></small><h1></h1><p></p><div class="choices"></div><output aria-live="polite"></output></section>
+</article>
+</main>
+<footer><span></span><a href="mailto:info@silverbyte.be">info@silverbyte.be ↗</a></footer>
+<script>
+const copy={
+nl:['Demo · fictieve zaken','Geen echte oproep of reservatie. Ook zoiets voor jouw zaak?',[
+['Restaurant','Bistro Linde','Lunch & diner','Wanneer kom je eten?','Vandaag reserveer je telefonisch. Voor een andere dag kies je zelf een moment.',
+['Vandaag bellen','Je telefoon zou nu het nummer van de bistro openen. De tafel is pas gereserveerd na bevestiging.'],
+['Een andere dag','Kies een service voor twee personen.',['Lunch · 12.30','Diner · 19.00'],'Je keuze staat klaar. In de echte versie kies je een datum en vraag je de tafel aan.']],
+['Afhalen','Keuken Maan','Kaart & afhaal','Hier eten of meenemen?','Bekijk de afhaalkaart of neem rechtstreeks contact op voor een tafel.',
+['Afhaalkaart bekijken','Kies een gerecht.',['Pompoensoep · €7','Risotto met citroen · €18'],'Je keuze staat klaar om telefonisch door te geven. Er is niets besteld.'],
+['Een tafel aanvragen','De belknop zou je rechtstreeks met het restaurant verbinden.']],
+['Wellness','Studio Duin','Privéwellness','Tijd voor rust?','Vandaag nog langskomen? Bel voor de vrije uren. Voor later kan je een tijdstip kiezen.',
+['Vandaag informeren','Je zou nu de wellness bellen om een vrij moment te vragen.'],
+['Later plannen','Kies een voorkeur voor je sessie.',['Ochtend · 10.00','Avond · 18.00'],'Een medewerker zou je aanvraag bevestigen. Er is niets geboekt.']]]],
+en:['Demo · fictional businesses','No calls or bookings are made. Want this for your business?',[
+['Restaurant','Bistro Linde','Lunch & dinner','When are you joining us?','Call for a table today or choose a service for another day.',
+['Call for today','Your phone would open the bistro number. A table requires confirmation.'],
+['Another day','Choose a service for two.',['Lunch · 12.30','Dinner · 19.00'],'Selection ready. In the live version you would pick a date and request a table.']],
+['Takeaway','Keuken Maan','Food & takeaway','Eat in or take away?','See the takeaway menu or reach the restaurant directly for a table.',
+['See takeaway menu','Choose a dish.',['Pumpkin soup · €7','Lemon risotto · €18'],'Ready to order by phone. No order has been placed.'],
+['Ask for a table','The call button would connect you to the restaurant.']],
+['Wellness','Studio Duin','Private spa','Time to unwind?','Call for availability today or choose a preferred time for a later visit.',
+['Ask about today','Your phone would call the spa to check availability.'],
+['Plan a visit','Choose a preferred session.',['Morning · 10.00','Evening · 18.00'],'Staff would confirm your request. No booking was made.']]]],
+fr:['Démo · établissements fictifs','Aucun appel ni réservation. Un projet similaire ?',[
+['Restaurant','Bistro Linde','Midi & soir','Quand souhaitez-vous venir ?','Appelez pour ce jour ou choisissez un service pour une autre date.',
+['Appeler pour ce jour','Le numéro du restaurant s’afficherait sur votre téléphone. La table reste à confirmer.'],
+['Un autre jour','Choisissez un service pour deux.',['Déjeuner · 12 h 30','Dîner · 19 h'],'Dans la version réelle, vous pourriez choisir une date et demander une table.']],
+['À emporter','Keuken Maan','Carte & commandes','Sur place ou à emporter ?','Consultez la carte à emporter ou contactez directement le restaurant.',
+['Voir la carte','Choisissez un plat.',['Soupe de potiron · 7 €','Risotto au citron · 18 €'],'Votre choix est prêt à communiquer par téléphone. Aucune commande passée.'],
+['Demander une table','Le bouton vous mettrait en relation avec le restaurant.']],
+['Bien-être','Studio Duin','Spa privatif','Envie de détente ?','Appelez pour les disponibilités du jour ou choisissez un créneau pour plus tard.',
+['Appeler pour ce jour','Votre téléphone appellerait le spa pour vérifier les disponibilités.'],
+['Prévoir une visite','Choisissez votre horaire préféré.',['Matin · 10 h','Soir · 18 h'],'Le spa confirmerait votre demande. Aucune réservation effectuée.']]]]
+};
+const el=s=>document.querySelector(s), sel=el('select'),out=el('output');
+const params=new URLSearchParams(location.search);
+sel.value=['en','fr','nl'].includes(params.get('lang'))?params.get('lang'):'nl';
+let current=['table','menu','spa'].indexOf(params.get('demo'));if(current<0)current=0;
+const button=(txt,fn)=>{const b=document.createElement('button');b.textContent=txt;b.onclick=fn;return b};
+function choose([title,desc,options,end]){
+ out.replaceChildren(desc);
+ if(options){const group=document.createElement('div');group.className='choices';group.style.marginTop='12px';
+ for(const v of options)group.append(button(v,()=>{out.textContent=v+' — '+end;out.tabIndex=-1;out.focus()}));out.append(group)}
+}
+function draw(){
+ const [label,foot,items]=copy[sel.value], [name,brand,cat,title,desc,...choices]=items[current];
+ document.documentElement.lang=sel.value;el('#label').textContent=label;el('footer span').textContent=foot;
+ el('nav').replaceChildren(...items.map(([t],i)=>{let b=button(t,()=>{current=i;draw();el('nav').children[i].focus()});b.setAttribute('aria-pressed',String(i===current));return b}));
+ el('strong').textContent=brand;el('aside small').textContent=cat;el('section small').textContent=name+'  /  0'+(current+1);
+ el('h1').textContent=title;el('p').textContent=desc;out.replaceChildren();
+ el('.choices').replaceChildren(...choices.map((c,i)=>{const b=button(c[0],()=>choose(c));if(!i)b.className='action';return b}));
+ el('aside').style.background=['#143d34','#7e372a','#25495c'][current];
+}
+sel.onchange=draw;draw();
+</script>
+</html>
