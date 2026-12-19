@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SilverByte · IT en automatisering voor kleine ondernemingen in West-Vlaanderen</title>
+<link rel="icon" href="logo.png">
+<meta name="description" content="Veilige IT, Microsoft 365 en slimme automatisering voor kleine kantoren, praktijken en zaken in West-Vlaanderen. Vaste prijzen, uitleg in gewone taal.">
+<style>
+  :root {
+    --navy: #16324f; --blue: #1f5f99; --teal: #0f8b8d; --ink: #1d2733; --muted: #52606d;
+    --line: #dbe3ea; --soft: #f3f7fa; --white: #ffffff; --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--ink); line-height: 1.6; font-size: 17px; background: var(--white); }
+  a { color: var(--blue); }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .logo { font-weight: 700; font-size: 1.15rem; color: var(--navy); text-decoration: none; }
+  .top nav a { margin-left: 18px; text-decoration: none; color: var(--ink); font-size: 0.95rem; }
+  .top nav a:hover { color: var(--blue); }
+
+  /* Hero */
+  .hero { background: linear-gradient(160deg, var(--navy), #1c4a73 60%, var(--teal)); color: var(--white); padding: 72px 0 64px; }
+  .hero h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.15; margin: 0 0 16px; max-width: 760px; }
+  .hero p { font-size: 1.15rem; max-width: 680px; margin: 0 0 28px; color: #e3edf6; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .btn.main { background: var(--white); color: var(--navy); }
+  .btn.ghost { border: 2px solid rgba(255,255,255,0.7); color: var(--white); }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; padding: 0; list-style: none; color: #d6e4f0; font-size: 0.97rem; }
+  .facts li::before { content: "✓"; margin-right: 8px; color: #8fe3d9; font-weight: 700; }
+
+  /* Sections */
+  section { padding: 64px 0; }
+  section.soft { background: var(--soft); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--navy); margin: 0 0 10px; }
+  .lead { color: var(--muted); max-width: 700px; margin: 0 0 32px; }
+
+  /* Service cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; }
+  .card svg { width: 40px; height: 40px; color: var(--teal); margin-bottom: 10px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.2rem; color: var(--navy); }
+  .card ul { padding-left: 20px; margin: 8px 0 16px; color: var(--ink); }
+  .card li { margin-bottom: 4px; }
+  .price { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 700; color: var(--navy); font-size: 1.1rem; }
+  .price small { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+  .vatnote { margin-top: 18px; font-size: 0.93rem; color: var(--muted); }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; counter-reset: step; padding: 0; list-style: none; }
+  .steps li { background: var(--white); border-radius: var(--radius); padding: 20px; border: 1px solid var(--line); position: relative; }
+  .steps li::before { counter-increment: step; content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: var(--white); font-weight: 700; margin-bottom: 10px; }
+  .steps b { display: block; color: var(--navy); }
+
+  /* Promises */
+  .promises { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 28px; padding: 0; list-style: none; }
+  .promises li { padding-left: 30px; position: relative; }
+  .promises li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--teal); font-weight: 700; font-size: 1.1rem; }
+
+  /* About + start offer */
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; }
+  .startbox { background: var(--white); border: 2px dashed var(--teal); border-radius: var(--radius); padding: 22px; }
+  .startbox h3 { margin-top: 0; color: var(--navy); }
+
+  /* FAQ */
+  details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  details p { margin: 10px 0 0; color: var(--ink); }
+
+  /* Contact */
+  .contact { background: var(--navy); color: var(--white); }
+  .contact h2 { color: var(--white); }
+  .contact .lead { color: #d6e4f0; }
+  .cform { display: grid; gap: 12px; max-width: 560px; }
+  .cform label { display: grid; gap: 4px; color: #d6e4f0; font-size: 0.95rem; }
+  .cform input, .cform textarea { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); color: #fff; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .contact a.big { display: block; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.25); border-radius: var(--radius); padding: 18px 20px; color: var(--white); text-decoration: none; }
+  .contact a.big span { display: block; font-size: 0.9rem; color: #b9cde0; }
+  .contact a.big strong { font-size: 1.1rem; }
+
+  /* Footer */
+  footer { padding: 28px 0 36px; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); }
+  footer p { margin: 4px 0; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .top nav { display: none; }
+    .hero { padding: 52px 0 46px; }
+    section { padding: 48px 0; }
+    .about { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">SilverByte</a>
+    <nav aria-label="Hoofdmenu">
+      <a href="#diensten">Diensten</a>
+      <a href="#werkwijze">Werkwijze</a>
+      <a href="#over-mij">Over mij</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>IT die gewoon werkt, zodat u kunt doen waar u goed in bent.</h1>
+      <p>Ik help kleine kantoren, praktijken en zaken in West-Vlaanderen met veilige IT, Microsoft 365 en slimme automatisering. Met vaste prijzen en uitleg in gewone taal.</p>
+      <div class="btns">
+        <a class="btn main" href="#contact">Plan een gratis kennismaking</a>
+        <a class="btn ghost" href="#diensten">Bekijk de diensten</a>
+      </div>
+      <ul class="facts">
+        <li>Systeemingenieur van beroep</li>
+        <li>Vaste prijs vooraf</li>
+        <li>Ook 's avonds en op zaterdag</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="diensten">
+    <div class="wrap">
+      <h2>Diensten</h2>
+      <p class="lead">Drie duidelijke pakketten. U weet vooraf wat u krijgt en wat het kost.</p>
+      <div class="cards">
+        <article class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9-4.8-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          <h3>IT-check + Microsoft 365-beveiliging</h3>
+          <p>Voor kantoren en praktijken tot 10 gebruikers.</p>
+          <ul>
+            <li>Overzicht van uw toestellen, accounts en back-ups</li>
+            <li>Tweestapsverificatie voor iedereen</li>
+            <li>Bescherming tegen phishing en spam</li>
+            <li>Kort rapport met de 5 belangrijkste acties</li>
+            <li>30 minuten uitleg voor uw team</li>
+          </ul>
+          <div class="price">€ <span class="ph">[395]</span> vaste prijs<small>4 tot 6 uur werk, ter plaatse en op afstand</small></div>
+        </article>
+
+        <article class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+          <h3>AI-assistent of website-chatbot</h3>
+          <p>Minder tijd kwijt aan dezelfde vragen en e-mails.</p>
+          <ul>
+            <li>Voorstellen van antwoorden en offertes: u leest na en verstuurt zelf</li>
+            <li>Of een chatbot voor veelgestelde vragen op uw website</li>
+            <li>De chatbot zegt altijd duidelijk dat hij een AI is</li>
+            <li>Getest met 20 echte vragen</li>
+            <li>30 dagen gratis bijsturing</li>
+          </ul>
+          <div class="price">€ <span class="ph">[950]</span> opstart + € <span class="ph">[59]</span>/maand<small>Onderhoud maandelijks opzegbaar</small></div>
+        </article>
+
+        <article class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+          <h3>Eén saaie taak automatiseren</h3>
+          <p>Laat de computer het herhaalwerk doen.</p>
+          <ul>
+            <li>Bv. webformulier → klantenlijst → bevestigingsmail</li>
+            <li>Bv. facturen automatisch naar de juiste map en uw boekhouder</li>
+            <li>Bij voorkeur met programma's die u al hebt</li>
+            <li>Korte handleiding: wat doet het, wat als het stopt?</li>
+            <li>30 dagen gratis bijsturing</li>
+          </ul>
+          <div class="price">€ <span class="ph">[750]</span> vaste prijs<small>Eén werkstroom, 6 tot 10 uur werk</small></div>
+        </article>
+      </div>
+      <p class="vatnote">Geen btw bovenop deze prijzen: ik val onder de bijzondere vrijstellingsregeling voor kleine ondernemingen. De prijs die u ziet, is de prijs die u betaalt. Licenties of abonnementen van andere firma's betaalt u rechtstreeks aan die firma.</p>
+    </div>
+  </section>
+
+  <section id="werkwijze" class="soft">
+    <div class="wrap">
+      <h2>Zo werk ik</h2>
+      <p class="lead">Eenvoudig en duidelijk, van het eerste gesprek tot na de oplevering.</p>
+      <ol class="steps">
+        <li><b>Gratis kennismaking</b>30 minuten, telefonisch of bij u. Wat loopt er mis, wat kost u tijd?</li>
+        <li><b>Duidelijke offerte</b>Een vaste prijs en een lijst van wat wel en niet inbegrepen is.</li>
+        <li><b>Ik doe het werk</b>Bij u of op afstand, en ik leg in gewone taal uit wat ik deed.</li>
+        <li><b>30 dagen bijsturing</b>Loopt er iets niet zoals het moet? Dan pas ik het gratis aan.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Mijn beloftes</h2>
+      <p class="lead">Eerlijk werken is voor mij de basis.</p>
+      <ul class="promises">
+        <li>Vaste prijs vooraf. Extra werk gebeurt alleen na uw akkoord.</li>
+        <li>Uw systemen en accounts blijven van u. Ik bewaar geen wachtwoorden.</li>
+        <li>AI alleen waar het echt helpt, en altijd met een mens die controleert.</li>
+        <li>Uw gegevens blijven vertrouwelijk. Waar nodig tekenen we een verwerkersovereenkomst.</li>
+        <li>Geen lange contracten: onderhoud is maandelijks opzegbaar.</li>
+        <li>Lukt iets niet binnen het pakket, dan zeg ik dat eerlijk vooraf.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="over-mij" class="soft">
+    <div class="wrap about">
+      <div>
+        <h2>Over mij</h2>
+        <p>Ik ben systeemingenieur en werk dagelijks met Microsoft 365, Windows en Intune.</p>
+        <p>Overdag werk ik in de IT. Daarnaast help ik kleine ondernemingen in <span class="ph">West-Vlaanderen</span>. Daarom kan ik ook 's avonds en op zaterdag langskomen, zonder dat uw werk stilvalt.</p>
+        <p>Ik leg alles uit zonder vakjargon. U moet geen IT-kenner zijn om te weten wat er gebeurt.</p>
+      </div>
+      <!-- Optional block: delete it if you do not want a start price. -->
+      <aside class="startbox">
+        <h3>Nieuw in de regio</h3>
+        <p>De eerste 2 klanten krijgen 30% korting. In ruil vraag ik alleen een eerlijke mening als u tevreden bent.</p>
+        <a href="#contact">Vraag naar de startersprijs</a>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Veelgestelde vragen</h2>
+      <details>
+        <summary>Moet ik nieuwe licenties of toestellen kopen?</summary>
+        <p>Meestal niet. Ik werk zo veel mogelijk met wat u al hebt. Is er toch iets nodig, dan zeg ik dat vooraf, met de prijs erbij.</p>
+      </details>
+      <details>
+        <summary>Werkt u ook op afstand?</summary>
+        <p>Ja. Veel werk kan op afstand. Voor wifi, toestellen of uitleg aan uw team kom ik graag langs.</p>
+      </details>
+      <details>
+        <summary>Wat als er na de oplevering iets misloopt?</summary>
+        <p>U krijgt 30 dagen gratis bijsturing. Daarna kan een klein maandelijks onderhoud, maar dat is nooit verplicht.</p>
+      </details>
+      <details>
+        <summary>Is een AI-chatbot wel veilig?</summary>
+        <p>Ik gebruik alleen diensten die uw gegevens degelijk beschermen, en ik stop geen gevoelige gegevens (zoals medische informatie) in een chatbot. De chatbot meldt altijd dat hij een AI is.</p>
+      </details>
+      <details>
+        <summary>Waarom rekent u geen btw aan?</summary>
+        <p>Als kleine onderneming val ik onder de bijzondere vrijstellingsregeling. Ik reken dus geen btw aan; de prijs is de totale prijs.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="lead">Vertel kort wat u nodig hebt. Ik antwoord meestal binnen één werkdag.</p>
+      <form class="cform" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+          <input type="hidden" name="subject" value="Nieuwe vraag via silverbyte website">
+          <input type="hidden" name="from_name" value="SilverByte website">
+          <input type="checkbox" name="botcheck" style="display:none">
+          <label>Naam<input name="name" required></label>
+          <label>E-mail<input type="email" name="email" required></label>
+          <label>Uw vraag<textarea name="message" rows="5" required></textarea></label>
+          <button class="btn main" type="submit">Verstuur</button>
+        </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>SilverByte</strong> · IT- en AI-hulp voor kleine bedrijven</p>
+    <p>Privacy: deze website gebruikt geen cookies en geen trackers. Het contactformulier wordt verstuurd via Web3Forms; ik gebruik uw gegevens alleen om u te antwoorden.</p>
+    <p>© 2026 SilverByte</p>
+  </div>
+</footer>
+
+</body>
+</html>
