@@ -17,12 +17,18 @@
   var hd=d.querySelector(".site-header");
   if(hd){var onS=function(){hd.classList.toggle("stuck",w.scrollY>8);};onS();w.addEventListener("scroll",onS,{passive:true});}
 
-  /* mobile menu */
-  var b=d.querySelector(".burger"),n=d.getElementById("nav");
+  /* mobile menu: full-screen panel */
+  var b=d.querySelector(".burger"),n=d.getElementById("mnav");
   if(b&&n){
-    b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");});
-    n.addEventListener("click",function(e){if(e.target.tagName==="A"){n.classList.remove("open");b.setAttribute("aria-expanded","false");}});
-    d.addEventListener("keydown",function(e){if(e.key==="Escape"&&n.classList.contains("open")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.focus();}});
+    var setM=function(o){n.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");d.body.classList.toggle("menu-open",o);};
+    b.addEventListener("click",function(){setM(n.hidden);});
+    n.addEventListener("click",function(e){
+      var c=e.target.closest&&e.target.closest("[data-chat]");
+      if(c){setM(false);var l=d.querySelector(".sbc-launch");if(l)l.click();else{var ct=d.getElementById("contact");if(ct)ct.scrollIntoView();}return;}
+      if(e.target.closest&&e.target.closest("a"))setM(false);
+    });
+    d.addEventListener("keydown",function(e){if(e.key==="Escape"&&!n.hidden){setM(false);b.focus();}});
+    w.addEventListener("resize",function(){if(w.innerWidth>1000&&!n.hidden)setM(false);});
   }
 
   /* contact form: same send + keep-the-message-on-failure logic as the live site */
