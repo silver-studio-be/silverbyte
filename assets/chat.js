@@ -1,4 +1,4 @@
-/* SilverByte assistant (automatic). Plain JS, no cookies, no storage, no third-party calls.
+/* Byte, SilverByte assistant (automatic). Plain JS, no cookies, no storage. Styles injected here (no cache mismatch). Unanswered questions are reported anonymously via Web3Forms.
    Answers come from fixed texts below. A message is only sent when the visitor fills in the
    hand-off form and presses send; it goes to the same Web3Forms endpoint as the contact form. */
 (function(){
@@ -14,8 +14,8 @@
   };
 
   var T={
-    nl:{name:"SilverByte-assistent",badge:"Automatisch, geen mens",open:"Stel een vraag",close:"Sluiten",
-      hello:"Hallo! Ik ben de automatische assistent van SilverByte. Waarmee kan ik helpen?",
+    nl:{name:"Byte",badge:"Automatische assistent van SilverByte",open:"Stel een vraag",close:"Sluiten",
+      hello:"Hallo, ik ben Byte, de automatische assistent van SilverByte. Waarmee kan ik helpen?",anon:"Vragen zonder antwoord gaan anoniem naar SilverByte, zodat we beter kunnen helpen.",
       ph:"Typ uw vraag...",send:"Verstuur",
       guard:"Deel hier geen wachtwoorden, rekeningnummers of rijksregisternummer. Dit bericht is niet getoond.",
       chips:[["Trage computer","slow"],["Microsoft 365","m365"],["Website","web"],["Videomontage","video"],["Gratis offerte","quote"],["Met iemand praten","human"]],
@@ -28,8 +28,8 @@
       fail:"Verzending niet bevestigd. Uw bericht staat nog hierboven. Probeer opnieuw of mail ons op "+MAIL+".",
       sending:"Bezig met versturen...",
       more_link:"Meer info"},
-    en:{name:"SilverByte assistant",badge:"Automatic, not a person",open:"Ask a question",close:"Close",
-      hello:"Hi! I am SilverByte's automatic assistant. How can I help?",
+    en:{name:"Byte",badge:"SilverByte's automatic assistant",open:"Ask a question",close:"Close",
+      hello:"Hi, I'm Byte, SilverByte's automatic assistant. How can I help?",anon:"Questions I cannot answer go to SilverByte anonymously, so we can improve.",
       ph:"Type your question...",send:"Send",
       guard:"Please do not share passwords, bank numbers or ID numbers here. That message was not shown.",
       chips:[["Slow computer","slow"],["Microsoft 365","m365"],["Website","web"],["Video editing","video"],["Free quote","quote"],["Talk to a person","human"]],
@@ -42,8 +42,8 @@
       fail:"Delivery unconfirmed. Your message is still above. Try again or email us at "+MAIL+".",
       sending:"Sending...",
       more_link:"More info"},
-    fr:{name:"Assistant SilverByte",badge:"Automatique, pas une personne",open:"Poser une question",close:"Fermer",
-      hello:"Bonjour ! Je suis l'assistant automatique de SilverByte. Comment puis-je aider ?",
+    fr:{name:"Byte",badge:"Assistant automatique de SilverByte",open:"Poser une question",close:"Fermer",
+      hello:"Bonjour, je suis Byte, l'assistant automatique de SilverByte. Comment puis-je aider ?",anon:"Les questions sans réponse sont transmises anonymement à SilverByte pour nous améliorer.",
       ph:"Écrivez votre question...",send:"Envoyer",
       guard:"Ne partagez pas ici de mots de passe, numéros de compte ou numéros d'identité. Ce message n'a pas été affiché.",
       chips:[["Ordinateur lent","slow"],["Microsoft 365","m365"],["Site web","web"],["Montage vidéo","video"],["Devis gratuit","quote"],["Parler à quelqu'un","human"]],
@@ -143,6 +143,7 @@
   }
 
   /* ---------- UI ---------- */
+  (function(){var st=d.createElement("style");st.id="sbc-css";st.textContent=".sbc{position:fixed;right:20px;bottom:20px;z-index:60;font:400 1rem/1.45 var(--font,system-ui,-apple-system,\"Segoe UI\",sans-serif);color:var(--ink,#0a0f1c)}\n.sbc *{box-sizing:border-box}\n.sbc-launch{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--accent,#2b59ff);color:#fff;font:600 .9375rem/1 var(--font,system-ui,-apple-system,\"Segoe UI\",sans-serif);cursor:pointer;box-shadow:0 8px 24px rgba(10,15,28,.22);transition:background-color .25s,transform .25s var(--ease)}\n.sbc-launch:hover{background:var(--accent-d);transform:translateY(-2px)}\n.sbc.is-open .sbc-launch{display:none}\n.sbc-panel{position:absolute;right:0;bottom:0;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 56px rgba(10,15,28,.24);overflow:hidden}\n.sbc-panel[hidden]{display:none}\n.sbc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--ink,#0a0f1c);color:#fff}\n.sbc-title b{display:block;font-size:1rem;font-weight:600;letter-spacing:-.01em}\n.sbc-badge{display:inline-block;margin-top:4px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.14);font-size:.75rem;font-weight:600;color:#dfe5f3}\n.sbc-x{flex:none;width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}\n.sbc-x:hover{background:rgba(255,255,255,.14)}\n.sbc-log{flex:1;overflow-y:auto;padding:16px;background:var(--soft);display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}\n.sbc-m{max-width:88%;padding:10px 14px;border-radius:16px;font-size:.9688rem;line-height:1.45}\n.sbc-m.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}\n.sbc-m.user{background:var(--accent,#2b59ff);color:#fff;border-bottom-right-radius:5px;align-self:flex-end}\n.sbc-link{display:block;margin-top:6px;font-weight:600;font-size:.9rem}\n.sbc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:#fff;max-height:116px;overflow-y:auto}\n.sbc-chips:empty{display:none}\n.sbc-chips button{min-height:36px;padding:6px 14px;border:1px solid #c9cfd9;border-radius:999px;background:#fff;color:var(--ink,#0a0f1c);font:500 .875rem/1.2 var(--font,system-ui,-apple-system,\"Segoe UI\",sans-serif);cursor:pointer;transition:border-color .2s,color .2s}\n.sbc-chips button:hover{border-color:var(--accent,#2b59ff);color:var(--accent-d)}\n.sbc-in{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}\n.sbc-in input{flex:1;min-width:0;min-height:44px;padding:0 14px;border:1px solid #c9cfd9;border-radius:999px;font:400 1rem var(--font,system-ui,-apple-system,\"Segoe UI\",sans-serif);color:var(--ink,#0a0f1c)}\n.sbc-in button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent,#2b59ff);color:#fff;font:600 .9375rem var(--font,system-ui,-apple-system,\"Segoe UI\",sans-serif);cursor:pointer}\n.sbc-in button:hover{background:var(--accent-d)}\n.sbc-hf{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.9rem}\n.sbc-hf label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.8125rem;color:var(--mute)}\n.sbc-hf input,.sbc-hf textarea{padding:9px 12px;border:1px solid #c9cfd9;border-radius:12px;font:400 1rem var(--font,system-ui,-apple-system,\"Segoe UI\",sans-serif);color:var(--ink,#0a0f1c);resize:vertical}\n.sbc-row{display:flex;gap:8px;flex-wrap:wrap}\n.sbc-go{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--accent,#2b59ff);color:#fff;font:600 .9375rem var(--font,system-ui,-apple-system,\"Segoe UI\",sans-serif);cursor:pointer}\n.sbc-go:disabled{opacity:.6;cursor:default}\n.sbc-cancel{min-height:44px;padding:0 16px;border:1px solid #c9cfd9;border-radius:999px;background:#fff;color:var(--ink,#0a0f1c);font:500 .9375rem var(--font,system-ui,-apple-system,\"Segoe UI\",sans-serif);cursor:pointer}\n.sbc-note{font-size:.78rem;color:var(--mute);line-height:1.4}\n.sbc-status{font-size:.85rem;color:var(--ink,#0a0f1c);min-height:0}\n.site-footer{padding-bottom:88px}\n@media (max-width:480px){\n  .sbc{right:12px;bottom:12px}\n  .sbc.is-open{left:0;right:0;bottom:0;top:0}\n  .sbc-panel{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;border:0;border-radius:0}\n  .sbc-launch span{display:none}.sbc-launch{padding:0;width:54px;justify-content:center}\n}\n@media (prefers-reduced-motion:reduce){.sbc-launch{transition:none}}\n.sbc-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;scrollbar-width:thin}\n.sbc-chips button{flex:none;white-space:nowrap}\n.sbc-panel:has(.sbc-hf) .sbc-chips{display:none}";(d.head||d.documentElement).appendChild(st);})();
   function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   var root=el("div","sbc");root.id="sbchat";
   var btn=el("button","sbc-launch");btn.type="button";btn.setAttribute("aria-haspopup","dialog");btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","sbc-panel");
@@ -191,8 +192,16 @@
     if(!forceId)lastQ=q;
     setTimeout(function(){
       if(it){say(it.a,"bot",it.l);if(it.human)offerHuman(false);else setChips(T.chips);}
-      else{say(T.fallback,"bot");offerHuman(true);}
+      else{say(T.fallback,"bot");report(q);offerHuman(true);}
     },260);
+  }
+  var sent=0;
+  function report(q){
+    if(!q||sent>=3)return;sent++;
+    var clean=String(q).replace(/[^\s@]+@[^\s@]+/g,"[e-mail]").replace(/\+?\d[\d\s.\/-]{6,}\d/g,"[nummer]").slice(0,300);
+    try{var fd=new FormData();fd.append("access_key",KEY);fd.append("subject","Byte: vraag zonder antwoord ("+L+")");fd.append("from_name","Byte chat (anoniem)");
+      fd.append("message","Vraag: "+clean+"\nPagina: "+location.pathname);fd.append("botcheck","");
+      fetch(ENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}}).catch(function(){});}catch(e){}
   }
   function offerHuman(fromFallback){
     if(!fromFallback){setChips(T.chips);}
@@ -231,7 +240,7 @@
 
   function open(){
     panel.hidden=false;btn.setAttribute("aria-expanded","true");root.classList.add("is-open");
-    if(!started){started=true;say(T.hello,"bot");setChips(T.chips);}
+    if(!started){started=true;say(T.hello,"bot");var an=el("p","sbc-anon",T.anon);an.style.cssText="margin:2px 4px 0;font-size:.75rem;line-height:1.35;color:#5b6475";log.appendChild(an);setChips(T.chips);}
     setTimeout(function(){inp.focus();},50);
   }
   function close(){panel.hidden=true;btn.setAttribute("aria-expanded","false");root.classList.remove("is-open");btn.focus();}
