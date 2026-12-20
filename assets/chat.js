@@ -34,7 +34,7 @@
       guard:"Please do not share passwords, bank numbers or ID numbers here. That message was not shown.",
       chips:[["Slow computer","slow"],["Microsoft 365","m365"],["Website","web"],["Video editing","video"],["Free quote","quote"],["Talk to a person","human"]],
       more:"Anything else?",
-      fallback:"I do not have a clear answer to that. Would you like a team member to reply? I can pass your question on.",
+      fallback:"I do not have a clear answer to that. Would you like a personal reply from SilverByte? I can pass your question on.",
       hf_intro:"Leave your details and we usually reply within one working day.",
       hf_name:"Name",hf_mail:"Email address",hf_msg:"Your question",hf_send:"Send to SilverByte",hf_cancel:"Cancel",
       hf_note:"We only use this to reply to you. The message goes through Web3Forms, with no cookies or trackers. Read our",hf_pl:"privacy policy",
