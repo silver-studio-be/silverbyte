@@ -380,3 +380,10 @@ h1 span,h2 span{color:#7c879b}h2 span{display:block}
   @keyframes mIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 @media (max-width:1000px) and (prefers-reduced-motion:reduce){.mnav li,.mnav .mact,.mnav .mfoot{animation:none!important}}
+/* hero bubbles are links; the service they point to lights up (23 Dec 2026) */
+a.pill{text-decoration:none;cursor:pointer}
+a.pill:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h3[id]{scroll-margin-top:120px}
+h3:target{color:var(--accent)}
+.hero-art{z-index:2;pointer-events:none}
+a.pill{pointer-events:auto}
