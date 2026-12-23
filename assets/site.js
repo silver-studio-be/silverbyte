@@ -28,7 +28,7 @@
       if(e.target.closest&&e.target.closest("a"))setM(false);
     });
     d.addEventListener("keydown",function(e){if(e.key==="Escape"&&!n.hidden){setM(false);b.focus();}});
-    w.addEventListener("resize",function(){if(w.innerWidth>1000&&!n.hidden)setM(false);});
+    w.addEventListener("resize",function(){if(w.innerWidth>1180&&!n.hidden)setM(false);});
   }
 
   /* contact form: same send + keep-the-message-on-failure logic as the live site */

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://silverbyte.be/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silverbyte.be/nl/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silverbyte.be/en/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silverbyte.be/fr/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silverbyte.be/nl/diensten.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silverbyte.be/en/services.html</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://silverbyte.be/fr/services.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://silverbyte.be/nl/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/en/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/fr/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/nl/diensten.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/en/services.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/fr/services.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://silverbyte.be/nl/it-bedrijf-oostende.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silverbyte.be/en/it-company-ostend.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silverbyte.be/fr/entreprise-informatique-ostende.html</loc><lastmod>2026-12-20</lastmod></url>
@@ -33,4 +33,16 @@
   <url><loc>https://silverbyte.be/nl/it-bedrijf-blankenberge.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silverbyte.be/nl/it-bedrijf-de-panne-koksijde.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://silverbyte.be/nl/it-bedrijf-torhout.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://silverbyte.be/nl/apps-op-maat.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="nl" href="https://silverbyte.be/nl/apps-op-maat.html"/><xhtml:link rel="alternate" hreflang="en" href="https://silverbyte.be/en/custom-apps.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://silverbyte.be/fr/applications-sur-mesure.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://silverbyte.be/nl/apps-op-maat.html"/></url>
+  <url><loc>https://silverbyte.be/en/custom-apps.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="nl" href="https://silverbyte.be/nl/apps-op-maat.html"/><xhtml:link rel="alternate" hreflang="en" href="https://silverbyte.be/en/custom-apps.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://silverbyte.be/fr/applications-sur-mesure.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://silverbyte.be/nl/apps-op-maat.html"/></url>
+  <url><loc>https://silverbyte.be/fr/applications-sur-mesure.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="nl" href="https://silverbyte.be/nl/apps-op-maat.html"/><xhtml:link rel="alternate" hreflang="en" href="https://silverbyte.be/en/custom-apps.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://silverbyte.be/fr/applications-sur-mesure.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://silverbyte.be/nl/apps-op-maat.html"/></url>
+  <url><loc>https://silverbyte.be/nl/website-laten-maken.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="nl" href="https://silverbyte.be/nl/website-laten-maken.html"/><xhtml:link rel="alternate" hreflang="en" href="https://silverbyte.be/en/websites.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://silverbyte.be/fr/creation-site-internet.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://silverbyte.be/nl/website-laten-maken.html"/></url>
+  <url><loc>https://silverbyte.be/en/websites.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="nl" href="https://silverbyte.be/nl/website-laten-maken.html"/><xhtml:link rel="alternate" hreflang="en" href="https://silverbyte.be/en/websites.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://silverbyte.be/fr/creation-site-internet.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://silverbyte.be/nl/website-laten-maken.html"/></url>
+  <url><loc>https://silverbyte.be/fr/creation-site-internet.html</loc><lastmod>2026-12-24</lastmod><xhtml:link rel="alternate" hreflang="nl" href="https://silverbyte.be/nl/website-laten-maken.html"/><xhtml:link rel="alternate" hreflang="en" href="https://silverbyte.be/en/websites.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://silverbyte.be/fr/creation-site-internet.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://silverbyte.be/nl/website-laten-maken.html"/></url>
+  <url><loc>https://silverbyte.be/nl/privacy-game.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/en/privacy-game.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/fr/privacy-game.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/nl/privacy-it-toolbox.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/en/privacy-it-toolbox.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://silverbyte.be/fr/privacy-it-toolbox.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

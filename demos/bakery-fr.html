@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Boulangerie Morgenkorst | Démo, entreprise fictive</title>
+<meta name="description" content="Démo, entreprise fictive. SilverByte.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="demo.css?v=1">
+<style>
+:root{--ink:#2b1408;--crust:#8a3f12;--cream:#fbf1e0;--cara:#e9c48f;--mute:#6f4c33;--f:"Sitka Display","Hoefler Text",Baskerville,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;--s:"Segoe UI","Avenir Next",system-ui,sans-serif}
+body{background:var(--cream);color:var(--ink);font:400 1.06rem/1.6 var(--s)}
+h1,h2,h3,.big{font-family:var(--f);font-weight:400;letter-spacing:-.025em;line-height:.95}
+.w{max-width:1320px;margin:0 auto;padding-left:clamp(20px,4.5vw,64px)!important;padding-right:clamp(20px,4.5vw,64px)!important}
+.hero{position:relative;background:var(--cara);overflow:hidden;min-height:min(820px,62.5vw);display:flex;flex-direction:column}
+.hero picture{position:absolute;inset:0}.hero img{width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:26px 0;font-weight:600}
+nav .logo{font:400 1.75rem/1 var(--f);letter-spacing:-.02em}nav div{display:flex;gap:32px}nav a{color:inherit;text-decoration:none}
+nav .p{border:1.5px solid var(--ink);border-radius:99px;padding:9px 20px}
+.hero h1{position:relative;font-size:clamp(3.4rem,9.4vw,9.2rem);max-width:7.2em;margin-top:clamp(12px,3vw,44px);line-height:.86}
+.hero h1 i{font-style:italic;color:#7c3109}
+.hero .sub{position:relative;max-width:21em;font-size:clamp(1.05rem,1.4vw,1.25rem);margin:clamp(18px,2.4vw,34px) 0 0;font-weight:500}
+.cta{position:relative;display:inline-block;margin-top:24px;background:var(--ink);color:#fff;border-radius:99px;padding:16px 30px;font-weight:600;text-decoration:none}
+.band{background:var(--ink);color:var(--cara);font:italic 400 clamp(1.3rem,2.3vw,2rem)/1 var(--f);padding:22px 0;display:flex;justify-content:center;gap:clamp(20px,4vw,60px);flex-wrap:wrap}
+.today{padding:clamp(64px,9vw,130px) 0}.today .h{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+h2{font-size:clamp(2.6rem,5.6vw,5.2rem);max-width:9em}.h p{max-width:22em;color:var(--mute)}
+.g3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;align-items:end}
+.pr{position:relative}.pr img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:26px;display:block}.pr:first-child img{aspect-ratio:1.02}
+.pr h3{font-size:clamp(1.6rem,2.4vw,2.2rem);margin:18px 0 6px;display:flex;justify-content:space-between;gap:12px}.pr p{color:var(--mute);max-width:24em}
+.add{position:absolute;right:16px;top:16px;width:54px;height:54px;border-radius:50%;border:0;background:var(--cream);color:var(--ink);font:400 1.6rem/1 var(--f);cursor:pointer;transition:transform .25s,background .25s}.add:hover{transform:scale(1.08)}.add[data-n]{background:var(--crust);color:#fff}
+.night{background:#1f0e06;color:#f7e6cc;padding:clamp(64px,9vw,130px) 0}.night h2 i{color:#e39a52}
+.night ol{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.night li{border-top:1px solid #6b4326;padding-top:20px}
+.night .big{font-size:clamp(3.2rem,6.4vw,6rem);color:#e39a52;font-variant-numeric:lining-nums}.night p{margin-top:16px;color:#d9bd9b;max-width:15em}
+.week{padding:clamp(64px,9vw,130px) 0}.week table{width:100%;border-collapse:collapse;margin-top:44px;font-family:var(--f);font-size:clamp(1.15rem,1.9vw,1.6rem)}
+.week td,.week th{border-top:1px solid #d9bf98;padding:17px 10px 17px 0;text-align:left;font-weight:400}.week th{width:26%;font-style:italic;color:var(--crust)}.week td:last-child{text-align:right;font:500 1rem/1.4 var(--s);color:var(--mute)}
+.pick{position:relative;background:var(--crust);color:#fff3df;border-radius:34px;padding:clamp(34px,6vw,84px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:80px}
+.pick p{font-size:1.12rem}.pick .st{background:#fff3df;color:var(--ink);border-radius:20px;padding:24px 28px;font:400 1.5rem/1.25 var(--f)}.pick .st small{display:block;font:500 .92rem/1.5 var(--s);color:var(--mute);margin-top:8px}
+@media(max-width:820px){nav div a:not(.p){display:none}.hero{min-height:0;height:760px}.hero img{object-position:71% 100%}.hero h1{font-size:clamp(3.4rem,17vw,5rem)}.g3{grid-template-columns:1fr 1fr}.pr:first-child{grid-column:1/-1}.pr p{font-size:.95rem}.add{width:46px;height:46px}.night ol{grid-template-columns:1fr 1fr}.pick{grid-template-columns:1fr;border-radius:26px}.band{gap:14px 26px}.week td:last-child{font-size:.88rem}}
+</style>
+</head>
+<body>
+<p class="dm-note" role="note">Démo, entreprise fictive <span>SilverByte</span></p>
+<header class="hero"><picture><source media="(max-width:820px)" srcset="img/bakery-m.webp"><img src="img/bakery.webp" alt="Pain au levain, baguettes et croissants" width="2000" height="1250" fetchpriority="high"></picture>
+<div class="w" style="width:100%"><nav><span class="logo">Morgenkorst</span><div><a href="#vandaag">Aujourd'hui</a><a href="#nacht">Notre nuit</a><a href="#week">La semaine</a><a class="p" href="#afhalen">Réserver</a></div></nav>
+<h1>Du pain qui <i>craque.</i></h1><p class="sub">Un levain qui prend son temps, du vrai beurre et une porte qui s'ouvre à sept heures.</p><a class="cta" href="#afhalen">Gardez-moi un pain</a></div></header>
+<div class="band" aria-hidden="true"><span>levain</span><span>·</span><span>viennoiseries</span><span>·</span><span>tarte du dimanche</span><span>·</span><span>pistolets</span></div>
+<main>
+<section class="today w" id="vandaag"><div class="h"><h2>Aujourd'hui en boutique</h2><p>Touchez le plus : votre pain vous attend, à votre nom.</p></div>
+<div class="g3"><article class="pr"><img src="img/bakery-boule.webp" alt="" width="1000" height="1000" loading="lazy"><button class="add" type="button" aria-label="Ajouter le levain">+</button><h3>Pain au levain<span>4,80</span></h3><p>Blé et un peu de seigle. Se garde trois jours.</p></article>
+<article class="pr"><img src="img/bakery-croissant.webp" alt="" width="1000" height="1000" loading="lazy"><button class="add" type="button" aria-label="Ajouter le croissant">+</button><h3>Croissant<span>1,60</span></h3><p>Pur beurre, roulé chaque matin.</p></article>
+<article class="pr"><img src="img/bakery-baguette.webp" alt="" width="1000" height="1000" loading="lazy"><button class="add" type="button" aria-label="Ajouter la baguette">+</button><h3>Baguette<span>2,20</span></h3><p>Sortie du four à onze et à seize heures.</p></article></div></section>
+<section class="night" id="nacht"><div class="w"><h2>Pendant que vous dormez, <i>la pâte lève.</i></h2><ol><li><div class="big">18:00</div><p>Nourrir le levain, pétrir la pâte.</p></li><li><div class="big">02:00</div><p>Façonner à la main, pain par pain.</p></li><li><div class="big">05:00</div><p>Le four à pierre à 250 degrés.</p></li><li><div class="big">07:00</div><p>On ouvre. L'odeur est déjà dans la rue.</p></li></ol></div></section>
+<section class="week w" id="week"><h2>Chaque jour autre chose</h2><table><tbody><tr><th scope="row">mardi</th><td>Épeautre au miel</td><td>7:00 - 18:30</td></tr><tr><th scope="row">mercredi</th><td>Pain aux noix</td><td>7:00 - 18:30</td></tr><tr><th scope="row">jeudi</th><td>Seigle et carvi</td><td>7:00 - 18:30</td></tr><tr><th scope="row">vendredi</th><td>Olive et romarin</td><td>7:00 - 18:30</td></tr><tr><th scope="row">week-end</th><td>Brioche et tarte</td><td>7:00 - 13:00</td></tr></tbody></table></section>
+<div class="w"><section class="pick" id="afhalen"><div><h2>Prêt quand vous entrez.</h2><p style="margin-top:22px;max-width:26em">Choisissez aujourd'hui, passez demain. Vous payez en boutique.</p></div><div class="st" aria-live="polite"><span id="cart" data-one="1 article vous attend" data-many="{n} articles vous attendent">Votre panier est encore vide</span><small>Retrait : demain dès 7 h</small></div></section></div>
+</main>
+<script>(function(){var n=0,c=document.getElementById('cart');document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){n++;var k=(+b.dataset.n||0)+1;b.dataset.n=k;b.textContent=k;c.textContent=n===1?c.dataset.one:c.dataset.many.replace('{n}',n)})})})()</script>
+<footer class="dm-foot"><p>Un exemple de design par SilverByte. L'entreprise, les prix et les textes sont inventés, les images sont nos propres créations 3D. Rien n'est commandé ni réservé.</p></footer>
+<aside class="dm" aria-label="SilverByte demo"><b>Démo, entreprise fictive</b><a href="../fr/creation-site-internet.html#demos">Toutes les démos</a><span class="dm-l" role="group" aria-label="Langue"><a href="bakery.html" lang="nl" hreflang="nl">NL</a><a href="bakery-en.html" lang="en" hreflang="en">EN</a><a href="bakery-fr.html" lang="fr" hreflang="fr" aria-current="page">FR</a></span><a class="dm-c" href="../fr/creation-site-internet.html#start">Envie du même ?</a></aside>
+</body>
+</html>

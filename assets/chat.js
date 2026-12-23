@@ -8,9 +8,9 @@
   var ENDPOINT="https://api.web3forms.com/submit",KEY="68afc92f-fc43-493a-a9e3-cb375d5aee57",MAIL="info@silverbyte.be";
 
   var P={ /* page names inside the language folder */
-    nl:{home:"index.html",contact:"index.html#contact",services:"diensten.html",home_help:"computerhulp-particulieren.html",privacy:"privacy.html",order:"index.html#order",faq:"index.html#faq"},
-    en:{home:"index.html",contact:"index.html#contact",services:"services.html",home_help:"computer-help-at-home.html",privacy:"privacy.html",order:"index.html#order",faq:"index.html#faq"},
-    fr:{home:"index.html",contact:"index.html#contact",services:"services.html",home_help:"depannage-informatique-particuliers.html",privacy:"privacy.html",order:"index.html#order",faq:"index.html#faq"}
+    nl:{web:"website-laten-maken.html",apps:"apps-op-maat.html",home:"index.html",contact:"index.html#contact",services:"diensten.html",home_help:"computerhulp-particulieren.html",privacy:"privacy.html",order:"index.html#order",faq:"index.html#faq"},
+    en:{web:"websites.html",apps:"custom-apps.html",home:"index.html",contact:"index.html#contact",services:"services.html",home_help:"computer-help-at-home.html",privacy:"privacy.html",order:"index.html#order",faq:"index.html#faq"},
+    fr:{web:"creation-site-internet.html",apps:"applications-sur-mesure.html",home:"index.html",contact:"index.html#contact",services:"services.html",home_help:"depannage-informatique-particuliers.html",privacy:"privacy.html",order:"index.html#order",faq:"index.html#faq"}
   };
 
   var T={
@@ -18,7 +18,7 @@
       hello:"Hallo, ik ben Byte, de automatische assistent van SilverByte. Waarmee kan ik helpen?",anon:"Vragen zonder antwoord gaan anoniem naar SilverByte, zodat we beter kunnen helpen.",
       ph:"Typ uw vraag...",send:"Verstuur",
       guard:"Deel hier geen wachtwoorden, rekeningnummers of rijksregisternummer. Dit bericht is niet getoond.",
-      chips:[["Trage computer","slow"],["Microsoft 365","m365"],["Website","web"],["Videomontage","video"],["Gratis offerte","quote"],["Met iemand praten","human"]],
+      chips:[["Trage computer","slow"],["Microsoft 365","m365"],["Website","web"],["App op maat","app"],["Videomontage","video"],["Gratis offerte","quote"],["Met iemand praten","human"]],
       more:"Nog iets anders?",
       fallback:"Daar heb ik geen duidelijk antwoord op. Wilt u dat iemand van SilverByte u persoonlijk antwoordt? Dan stuur ik uw vraag door.",
       hf_intro:"Laat uw gegevens achter, dan antwoorden wij meestal binnen één werkdag.",
@@ -32,7 +32,7 @@
       hello:"Hi, I'm Byte, SilverByte's automatic assistant. How can I help?",anon:"Questions I cannot answer go to SilverByte anonymously, so we can improve.",
       ph:"Type your question...",send:"Send",
       guard:"Please do not share passwords, bank numbers or ID numbers here. That message was not shown.",
-      chips:[["Slow computer","slow"],["Microsoft 365","m365"],["Website","web"],["Video editing","video"],["Free quote","quote"],["Talk to a person","human"]],
+      chips:[["Slow computer","slow"],["Microsoft 365","m365"],["Website","web"],["Custom app","app"],["Video editing","video"],["Free quote","quote"],["Talk to a person","human"]],
       more:"Anything else?",
       fallback:"I do not have a clear answer to that. Would you like a personal reply from SilverByte? I can pass your question on.",
       hf_intro:"Leave your details and we usually reply within one working day.",
@@ -46,7 +46,7 @@
       hello:"Bonjour, je suis Byte, l'assistant automatique de SilverByte. Comment puis-je aider ?",anon:"Les questions sans réponse sont transmises anonymement à SilverByte pour nous améliorer.",
       ph:"Écrivez votre question...",send:"Envoyer",
       guard:"Ne partagez pas ici de mots de passe, numéros de compte ou numéros d'identité. Ce message n'a pas été affiché.",
-      chips:[["Ordinateur lent","slow"],["Microsoft 365","m365"],["Site web","web"],["Montage vidéo","video"],["Devis gratuit","quote"],["Parler à quelqu'un","human"]],
+      chips:[["Ordinateur lent","slow"],["Microsoft 365","m365"],["Site web","web"],["Application","app"],["Montage vidéo","video"],["Devis gratuit","quote"],["Parler à quelqu'un","human"]],
       more:"Autre chose ?",
       fallback:"Je n'ai pas de réponse claire à cela. Souhaitez-vous une réponse personnelle de SilverByte ? Je peux transmettre votre question.",
       hf_intro:"Laissez vos coordonnées, nous répondons en général en un jour ouvrable.",
@@ -64,7 +64,8 @@
    {id:"human",k:["iemand praten","medewerker","mens","persoon","bellen","contact","bereik","opnemen","spreken met","echte"],a:"Natuurlijk. Laat uw gegevens achter, dan antwoordt een van ons meestal binnen één werkdag.",human:1},
    {id:"slow",k:["traag","trage","vertraagt","langzaam","hangt","blijft hangen","vastlopen","loopt vast","start niet","opstarten","pc","laptop","computer kapot","herstellen"],a:"Een trage of kapotte pc kijken we eerst na, zonder iets te wijzigen. Daarna krijgt u een duidelijke prijs vooraf. Op afstand of aan huis.",l:"home_help"},
    {id:"m365",k:["microsoft 365","office 365","m365","outlook","teams","sharepoint","intune","exchange","entra","mfa","mailbox","e-mail van het bedrijf","azure"],a:"We beheren en beveiligen Microsoft 365: gebruikers, mail, Teams, SharePoint, MFA en Intune. We starten met een controle zonder wijzigingen en een verslag.",l:"services"},
-   {id:"web",k:["website","webshop","webpagina","site laten maken","homepage","domeinnaam","hosting"],a:"We bouwen snelle, duidelijke websites zonder trackers die goed werken op elke smartphone, in meerdere talen.",l:"services"},
+   {id:"web",k:["website","webshop","webpagina","site laten maken","homepage","domeinnaam","hosting"],a:"We bouwen snelle, mooie websites zonder trackers, in meerdere talen. Op onze websitepagina opent u zes demo's en probeert u zelf kleur en stijl. U krijgt altijd een vaste prijs vooraf.",l:"web"},
+   {id:"app",k:["app","apps","applicatie","app laten maken","android","iphone","ios","ipad","windows app","webapp","mobiele","play store","app store","spel laten maken","werkbon","voorraad","klantenportaal"],a:"We maken apps op maat voor Android, iPhone, Windows en web: voorraad, werkbonnen, reservaties, een klantenportaal of een klein spel. De code en de winkelaccounts zijn van u. Bekijk schermen van onze eigen apps.",l:"apps"},
    {id:"video",k:["video","montage","filmpje","youtube","reels","tiktok","ondertitel","voice-over","voice over","clip","shorts"],a:"We maken en monteren korte en lange video's voor YouTube, sociale media en uw website: script, montage, ondertitels, voice-over en muziek.",l:"services"},
    {id:"ai",k:["chatbot","ai","kunstmatige","automatiseren","automatisering","power automate","taak automatiseren","assistent"],a:"We bouwen chatbots die antwoorden op basis van uw eigen FAQ en pagina's, en automatiseren terugkerende taken met onder meer Power Automate.",l:"services"},
    {id:"net",k:["wifi","wi-fi","netwerk","internet","router","switch","firewall","vpn","printer","telefonie","voip"],a:"Netwerk, wifi, firewall, VPN, printers en telefonie: we installeren en herstellen ze, ter plaatse of op afstand.",l:"services"},
@@ -84,7 +85,8 @@
    {id:"human",k:["talk to a person","speak to","human","person","someone","real person","call","phone","contact","reach","agent","team member"],a:"Of course. Leave your details and one of us usually replies within one working day.",human:1},
    {id:"slow",k:["slow","sluggish","freezes","freezing","hangs","crash","won't start","wont start","not starting","boot","pc","laptop","broken computer","computer problem","repair","fix my"],a:"For a slow or broken PC we check first without changing anything, then you get a clear price up front. Remote or at your home.",l:"home_help"},
    {id:"m365",k:["microsoft 365","office 365","m365","outlook","teams","sharepoint","intune","exchange","entra","mfa","mailbox","azure","business email"],a:"We manage and secure Microsoft 365: users, email, Teams, SharePoint, MFA and Intune. We start with a check that changes nothing, and a report.",l:"services"},
-   {id:"web",k:["website","web shop","webshop","web page","homepage","domain","hosting","build a site","new site"],a:"We build fast, clear websites without trackers that work well on every phone, in several languages.",l:"services"},
+   {id:"web",k:["website","web shop","webshop","web page","homepage","domain","hosting","build a site","new site"],a:"We build fast, good-looking websites without trackers, in several languages. On our websites page you can open six demos and try colours and styles yourself. You always get a fixed price first.",l:"web"},
+   {id:"app",k:["app","apps","application","custom app","android","iphone","ios","ipad","windows app","web app","mobile app","play store","app store","make a game","job sheet","customer portal","software for"],a:"We make custom apps for Android, iPhone, Windows and web: stock, job sheets, bookings, a customer portal or a small game. The code and the store accounts are yours. Have a look at screens from our own apps.",l:"apps"},
    {id:"video",k:["video","editing","edit","youtube","reels","tiktok","subtitles","captions","voice-over","voiceover","clip","shorts"],a:"We make and edit short and long videos for YouTube, social media and your website: script, editing, subtitles, voice-over and music.",l:"services"},
    {id:"ai",k:["chatbot","ai","artificial","automate","automation","power automate","automating","assistant"],a:"We build chatbots that answer from your own FAQ and pages, and automate repeating tasks with tools such as Power Automate.",l:"services"},
    {id:"net",k:["wifi","wi-fi","network","internet","router","switch","firewall","vpn","printer","telephony","voip"],a:"Network, Wi-Fi, firewall, VPN, printers and telephony: we install and fix them, on site or remote.",l:"services"},
@@ -104,7 +106,8 @@
    {id:"human",k:["parler a","quelqu'un","quelqu un","personne","humain","contact","appeler","telephone","joindre","conseiller","membre de l'equipe"],a:"Bien sûr. Laissez vos coordonnées, l'un de nous répond en général en un jour ouvrable.",human:1},
    {id:"slow",k:["lent","lente","ralenti","plante","bloque","ne demarre pas","demarrage","pc","ordinateur","portable","en panne","reparer","depannage"],a:"Pour un ordinateur lent ou en panne, nous vérifions d'abord sans rien modifier, puis vous recevez un prix clair à l'avance. À distance ou à domicile.",l:"home_help"},
    {id:"m365",k:["microsoft 365","office 365","m365","outlook","teams","sharepoint","intune","exchange","entra","mfa","messagerie","azure"],a:"Nous gérons et sécurisons Microsoft 365 : utilisateurs, e-mail, Teams, SharePoint, MFA et Intune. Nous commençons par un contrôle sans modification, puis un rapport.",l:"services"},
-   {id:"web",k:["site web","sites web","site internet","sites internet","un site","boutique en ligne","page web","nom de domaine","hebergement","creer un site"],a:"Nous créons des sites rapides et clairs, sans traceurs, qui fonctionnent bien sur tous les téléphones, en plusieurs langues.",l:"services"},
+   {id:"web",k:["site web","sites web","site internet","sites internet","un site","boutique en ligne","page web","nom de domaine","hebergement","creer un site"],a:"Nous créons des sites rapides et soignés, sans traceurs, en plusieurs langues. Sur notre page sites web, ouvrez six démos et essayez couleurs et styles. Vous recevez toujours un prix fixe d'avance.",l:"web"},
+   {id:"app",k:["app","apps","application","applications","android","iphone","ios","ipad","application web","mobile","play store","app store","bon de travail","portail client","jeu"],a:"Nous créons des applications sur mesure pour Android, iPhone, Windows et le web : stock, bons de travail, réservations, portail client ou petit jeu. Le code et les comptes sont à vous. Découvrez des écrans de nos propres applications.",l:"apps"},
    {id:"video",k:["video","montage","youtube","reels","tiktok","sous-titres","voix off","voix-off","clip","shorts"],a:"Nous réalisons et montons des vidéos courtes et longues pour YouTube, les réseaux sociaux et votre site : script, montage, sous-titres, voix off et musique.",l:"services"},
    {id:"ai",k:["chatbot","ia","intelligence artificielle","automatiser","automatisation","power automate","assistant"],a:"Nous créons des chatbots qui répondent à partir de votre FAQ et de vos pages, et automatisons des tâches répétitives, notamment avec Power Automate.",l:"services"},
    {id:"net",k:["wifi","wi-fi","reseau","internet","routeur","switch","pare-feu","firewall","vpn","imprimante","telephonie","voip"],a:"Réseau, Wi-Fi, pare-feu, VPN, imprimantes et téléphonie : nous les installons et les réparons, sur place ou à distance.",l:"services"},
