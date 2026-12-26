@@ -1,0 +1,19 @@
+.tl-in,.tl-in label,.tl-out,.tl-hero h1,.tl-card,.sheet{min-width:0;overflow-wrap:anywhere}
+.tl-in{grid-template-columns:minmax(0,1fr)}
+.tl-in label:not(.tick){grid-template-columns:minmax(0,1fr)}
+.tl-in .btn:focus-visible,.exports :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.tl-in textarea{width:100%;min-width:0;padding:13px 16px;border:1px solid #8e98a8;border-radius:12px;background:#fff;color:var(--ink);font:500 1.0625rem/1.4 var(--font);resize:vertical}
+.tl-in textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tl-in label.tick{display:flex;align-items:center;min-height:44px}
+.tl-in input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--accent)}
+.code{display:block;width:min(100%,320px);height:auto;margin:12px auto;image-rendering:pixelated}
+.sheet{text-align:center;font-weight:600;white-space:pre-wrap}
+.exports{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:16px 0}
+.tl-cards.fifteen{margin-top:clamp(40px,5vw,64px)}
+@media print{
+ body:has(.code) :is(.site-header,.skip,#mnav,.site-footer,.tl-in,.exports,.tl-msg,.tl-sr,.crumbs,.wrap>header,.section,.sbc,script){display:none!important}
+ body:has(.code)>:not(main){display:none!important}
+ body:has(.code) :is(.tl,.tl-res,.tl-out,.tl-h){display:block;max-height:none;overflow:visible;background:white;border:0;text-align:center}
+ .tl-h h2,.sheet{font-size:20pt;color:black}
+ .code{width:100mm;max-width:100%}
+}
