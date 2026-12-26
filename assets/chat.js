@@ -12,6 +12,7 @@
     en:{web:"websites.html",apps:"custom-apps.html",home:"index.html",contact:"index.html#contact",services:"services.html",home_help:"computer-help-at-home.html",privacy:"privacy.html",order:"index.html#order",faq:"index.html#faq"},
     fr:{web:"creation-site-internet.html",apps:"applications-sur-mesure.html",home:"index.html",contact:"index.html#contact",services:"services.html",home_help:"depannage-informatique-particuliers.html",privacy:"privacy.html",order:"index.html#order",faq:"index.html#faq"}
   };
+  if(/\/tools\//.test(location.pathname))for(var pk in P[L])P[L][pk]="../"+P[L][pk]; /* tools pages sit one folder deeper */
 
   var T={
     nl:{name:"Byte",badge:"Automatische assistent van SilverByte",open:"Stel een vraag",close:"Sluiten",

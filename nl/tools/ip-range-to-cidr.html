@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP-bereik omzetten naar CIDR | SilverByte</title>
+<meta name="description" content="Vul eerst het laagste adres in en daarna het hoogste.">
+<link rel="canonical" href="https://silverbyte.be/nl/tools/ip-range-to-cidr.html">
+<link rel="alternate" hreflang="nl" href="https://silverbyte.be/nl/tools/ip-range-to-cidr.html">
+<link rel="alternate" hreflang="en" href="https://silverbyte.be/en/tools/ip-range-to-cidr.html">
+<link rel="alternate" hreflang="fr" href="https://silverbyte.be/fr/tools/ip-range-to-cidr.html">
+<link rel="alternate" hreflang="x-default" href="https://silverbyte.be/en/tools/ip-range-to-cidr.html">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SilverByte">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:title" content="IP-bereik omzetten naar CIDR | SilverByte">
+<meta property="og:description" content="Vul eerst het laagste adres in en daarna het hoogste.">
+<meta property="og:url" content="https://silverbyte.be/nl/tools/ip-range-to-cidr.html">
+<meta property="og:image" content="https://silverbyte.be/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css?v=8">
+<link rel="stylesheet" href="../../assets/tools.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"IP-bereik omzetten naar CIDR","url":"https://silverbyte.be/nl/tools/ip-range-to-cidr.html","inLanguage":"nl","description":"Vul eerst het laagste adres in en daarna het hoogste.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Tellen de twee grenzen mee?","acceptedAnswer":{"@type":"Answer","text":"Ja. Twee gelijke adressen geven één /32 voor IPv4 of één /128 voor IPv6."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SilverByte","item":"https://silverbyte.be/nl/"},{"@type":"ListItem","position":2,"name":"Gratis netwerktools","item":"https://silverbyte.be/nl/tools/"},{"@type":"ListItem","position":3,"name":"IP-bereik omzetten naar CIDR","item":"https://silverbyte.be/nl/tools/ip-range-to-cidr.html"}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../" aria-label="SilverByte"><svg class="logo" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0a0f1c"/><circle cx="12" cy="8" r="2.6" fill="#fff"/><circle cx="20" cy="8" r="2.6" fill="#fff"/><circle cx="28" cy="8" r="2.6" fill="#fff"/><circle cx="12" cy="14" r="2.6" fill="#fff"/><circle cx="20" cy="14" r="2.6" fill="#2c3548"/><circle cx="28" cy="14" r="2.6" fill="#2c3548"/><circle cx="12" cy="20" r="2.6" fill="#fff"/><circle cx="20" cy="20" r="2.6" fill="#fff"/><circle cx="28" cy="20" r="2.6" fill="#fff"/><circle cx="12" cy="26" r="2.6" fill="#2c3548"/><circle cx="20" cy="26" r="2.6" fill="#2c3548"/><circle cx="28" cy="26" r="2.6" fill="#fff"/><circle cx="12" cy="32" r="2.6" fill="#fff"/><circle cx="20" cy="32" r="2.6" fill="#fff"/><circle cx="28" cy="32" r="2.6" fill="#fff"/></svg><span>SilverByte</span></a>
+    <nav id="nav" class="nav" aria-label="Hoofdmenu"><ul><li><a href="../diensten.html">Diensten</a></li><li><a href="../website-laten-maken.html">Websites</a></li><li><a href="../apps-op-maat.html">Apps</a></li><li><a href="../#approach">Aanpak</a></li><li><a href="../#region">Werkgebied</a></li><li><a href="../#order">Bestellen</a></li><li><a href="../#faq">FAQ</a></li></ul></nav>
+    <ul class="langs" aria-label="Taal"><li><a href="../../nl/tools/ip-range-to-cidr.html" lang="nl" hreflang="nl" aria-current="page">NL</a></li><li><a href="../../en/tools/ip-range-to-cidr.html" lang="en" hreflang="en">EN</a></li><li><a href="../../fr/tools/ip-range-to-cidr.html" lang="fr" hreflang="fr">FR</a></li></ul>
+    <a class="btn primary sm header-cta" href="../#contact">Gratis offerte</a>
+    <button class="burger" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+  </div>
+</header>
+<div id="mnav" class="mnav" hidden aria-label="Menu">
+  <ul class="mlist"><li style="--i:0"><a class="mrow" href="../diensten.html"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/></svg></span><span class="mtx"><b>Diensten</b><small>Microsoft 365, netwerk, security</small></span><svg class="mgo" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li style="--i:1"><a class="mrow" href="../website-laten-maken.html"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="4" rx="2"/><path d="M3 8.5h18M9 21h6M6 6.3h.01"/></svg></span><span class="mtx"><b>Websites</b><small>Zes voorbeelden om te openen</small></span><svg class="mgo" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li style="--i:2"><a class="mrow" href="../apps-op-maat.html"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="10" height="18" x="3" y="3" rx="2.4"/><path d="M7 18h2"/><path d="M16 8h3.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5H16"/></svg></span><span class="mtx"><b>Apps op maat</b><small>Android, iPhone, Windows, web</small></span><svg class="mgo" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li style="--i:3"><a class="mrow" href="../automatisering.html"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span><span class="mtx"><b>Automatisering</b><small>Saaie handmatige taken laten verdwijnen</small></span><svg class="mgo" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li style="--i:4"><a class="mrow" href="../computerhulp-particulieren.html"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="mtx"><b>Computerhulp thuis</b><small>Voor particulieren, aan huis of op afstand</small></span><svg class="mgo" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li style="--i:5"><a class="mrow" href="../#approach"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="mtx"><b>Aanpak</b><small>Hoe we werken, stap voor stap</small></span><svg class="mgo" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li style="--i:6"><a class="mrow" href="../#region"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="mtx"><b>Werkgebied</b><small>Heel België, ook op afstand</small></span><svg class="mgo" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li style="--i:7"><a class="mrow" href="../#order"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 7H6"/></svg></span><span class="mtx"><b>Bestellen</b><small>Kies een pakket en bestel online</small></span><svg class="mgo" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li style="--i:8"><a class="mrow" href="../#faq"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="mtx"><b>FAQ</b><small>Antwoorden op veelgestelde vragen</small></span><svg class="mgo" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul>
+  <div class="mact" style="--i:9"><a class="btn primary" href="../#contact">Gratis offerte <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="btn line mask" type="button" data-chat><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Stel een vraag</button></div>
+  <div class="mfoot" style="--i:10"><a href="mailto:info@silverbyte.be">info@silverbyte.be</a><span class="mlang" aria-label="Taal"><a href="../../nl/tools/ip-range-to-cidr.html" lang="nl" hreflang="nl" aria-current="page">NL</a><a href="../../en/tools/ip-range-to-cidr.html" lang="en" hreflang="en">EN</a><a href="../../fr/tools/ip-range-to-cidr.html" lang="fr" hreflang="fr">FR</a></span></div>
+</div>
+<main id="main">
+<section class="page-hero tl-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">SilverByte</a> / <a href="./">Gratis netwerktools</a> / IP-bereik omzetten naar CIDR</p>
+      <header><h1>IP-bereik omzetten naar CIDR</h1><p class="lead">Werkt gewoon in je browser. Wat je in deze tool typt, wordt niet verstuurd of bewaard.</p></header>
+      <div class="tl" data-tool="ip-range-to-cidr">
+        <div class="tl-in">
+            <label><span>Eerste adres</span><input type="text" maxlength="256" spellcheck="false" autocapitalize="off" autocomplete="off" value="192.0.2.5" placeholder="192.0.2.5"></label>
+            <label><span>Laatste adres</span><input type="text" maxlength="256" spellcheck="false" autocapitalize="off" autocomplete="off" value="192.0.2.10" placeholder="192.0.2.10"></label>
+            <button class="btn line sm tl-reset" type="button">Terugzetten</button>
+        </div>
+        <div class="tl-res"><div class="tl-out"><noscript><p class="tl-msg">Deze tool heeft JavaScript nodig. Zet het aan in je browser en laad de pagina opnieuw.</p></noscript></div><p class="tl-sr" role="status" aria-live="polite" aria-atomic="true"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap split faq-split">
+      <header class="reveal"><p class="kicker">Zo werkt het</p><h2>Wat het resultaat je vertelt</h2></header>
+      <div class="reveal"><div class="prose"><p>Vul eerst het laagste adres in en daarna het hoogste. Gebruik in beide velden dezelfde IP-versie. Een enkel CIDR-blok heeft altijd een grootte die een macht van twee is. Ook het begin van het blok moet op de juiste grens liggen.</p><p>Van 192.0.2.5 tot en met 192.0.2.10 zijn er zes adressen. Eerst krijg je .5/32. Daarna vormen .6 en .7 samen een /31, net als .8 en .9. Het laatste adres staat apart als .10/32.</p><p>Waarom passen de vier middelste adressen niet samen in één blok? Een blok van vier kan hier alleen beginnen bij een veelvoud van vier. De calculator kiest telkens het grootste blok dat past en gaat verder met het volgende adres. Zo neem je geen extra adressen op. Tel de blokgroottes op om het totaal te controleren.</p></div>
+        <div class="faq tl-faq"><details open><summary>Tellen de twee grenzen mee?</summary><p>Ja. Twee gelijke adressen geven één /32 voor IPv4 of één /128 voor IPv6.</p></details></div></div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <header class="head reveal"><h2>Andere tools</h2></header>
+      <ul class="tl-cards three">
+        <li class="reveal"><a class="tl-card" href="subnet-calculator.html"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M6 16v-4h12v4"/></svg></span><h3>Subnetcalculator voor IPv4 en IPv6</h3><p>Netwerk, masker, wildcard en bruikbare adressen voor IPv4 en IPv6.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li class="reveal"><a class="tl-card" href="common-ports.html"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 16v-5h2.5V8.5h5V11H17v5"/></svg></span><h3>Veelgebruikte netwerkpoorten</h3><p>Zoek een poort op nummer, dienst of protocol.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+        <li class="reveal"><a class="tl-card" href="transfer-time.html"><span class="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2h5"/></svg></span><h3>Bandbreedte en overdrachtstijd berekenen</h3><p>Bereken hoelang een bestand onderweg is bij een bepaalde snelheid.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      </ul>
+      <p class="after reveal"><a class="more" href="./">Alle gratis netwerktools <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap cols">
+      <div class="reveal"><h3 class="col-h">Uit onze winkel · Gumroad</h3><ul class="rows tl-shop"><li><a class="has-img" href="https://silverbytebe.gumroad.com/l/ygdwmv" target="_blank" rel="noopener"><span class="thumb"><img src="../../img/audit-kit.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="name">Windows &amp; M365 Security Audit Kit<small>Een PowerShell-script dat alleen leest en een checklist met 60 punten, in het Engels.</small></span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 14L14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
+      <div class="reveal" style="--rd:.1s"><h3 class="col-h">Onze app</h3><p class="tl-app"><img src="../../img/apps/toolbox-icon.webp" alt="" width="72" height="72" loading="lazy"><span class="name">SilverByte IT Toolbox<small>Meer IT-tools in onze app (in het Engels), binnenkort op Google Play</small></span></p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div class="rule foot-grid">
+    <div class="foot-about">
+      <a class="brand" href="../" aria-label="SilverByte"><svg class="logo" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1b2233"/><circle cx="12" cy="8" r="2.6" fill="#fff"/><circle cx="20" cy="8" r="2.6" fill="#fff"/><circle cx="28" cy="8" r="2.6" fill="#fff"/><circle cx="12" cy="14" r="2.6" fill="#fff"/><circle cx="20" cy="14" r="2.6" fill="#2c3548"/><circle cx="28" cy="14" r="2.6" fill="#2c3548"/><circle cx="12" cy="20" r="2.6" fill="#fff"/><circle cx="20" cy="20" r="2.6" fill="#fff"/><circle cx="28" cy="20" r="2.6" fill="#fff"/><circle cx="12" cy="26" r="2.6" fill="#2c3548"/><circle cx="20" cy="26" r="2.6" fill="#2c3548"/><circle cx="28" cy="26" r="2.6" fill="#fff"/><circle cx="12" cy="32" r="2.6" fill="#fff"/><circle cx="20" cy="32" r="2.6" fill="#fff"/><circle cx="28" cy="32" r="2.6" fill="#fff"/></svg><span>SilverByte</span></a>
+      <p>IT-partner voor bedrijven. Ter plaatse en op afstand, in heel België.</p>
+    </div>
+    <nav aria-label="Diensten"><h2>Diensten</h2><ul><li><a href="../diensten.html#workplace">Modern workplace</a></li><li><a href="../diensten.html#infrastructure">Infrastructuur &amp; cloud</a></li><li><a href="../diensten.html#security">Security</a></li><li><a href="../diensten.html#custom">Maatwerk &amp; AI</a></li><li><a href="../website-laten-maken.html">Websites</a></li><li><a href="../apps-op-maat.html">Apps op maat</a></li></ul></nav>
+    <nav aria-label="SilverByte"><h2>SilverByte</h2><ul><li><a href="../#approach">Aanpak</a></li><li><a href="../#region">Werkgebied</a></li><li><a href="../#order">Bestellen</a></li><li><a href="../#faq">FAQ</a></li><li><a href="../it-bedrijf-oostende.html">IT-bedrijf in Oostende</a></li><li><a href="../automatisering.html">Taken automatiseren</a></li><li><a href="../computerhulp-particulieren.html">Computerhulp voor particulieren</a></li><li><a href="./">Gratis netwerktools</a></li></ul></nav>
+    <div><h2>Bedrijfsgegevens</h2>
+      <!-- Company details: add legal name / registration lines here later as extra <li> items. -->
+      <ul class="company"><li>SilverByte</li><li>België</li><li><a href="mailto:info@silverbyte.be">info@silverbyte.be</a></li></ul>
+    </div>
+  </div></div>
+  <div class="wrap foot-base">
+    <p>&copy; 2026 SilverByte</p>
+    <p class="foot-legal"><a href="../privacy.html">Privacybeleid</a><a href="../cookies.html">Cookieverklaring</a><a href="../terms.html">Gebruiksvoorwaarden</a></p>
+    <p class="foot-langs"><a href="../../nl/tools/ip-range-to-cidr.html" lang="nl" hreflang="nl" aria-current="page">Nederlands</a><a href="../../en/tools/ip-range-to-cidr.html" lang="en" hreflang="en">English</a><a href="../../fr/tools/ip-range-to-cidr.html" lang="fr" hreflang="fr">Français</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=7" defer></script>
+<script src="../../assets/chat.js?v=7" defer></script>
+<script type="application/json" id="tool-text">{"labels":[],"none":"Geen resultaat","empty":"Probeer een verzonnen voorbeeld","bad":"Controleer de schrijfwijze en de waarden.","result":"Resultaat","copy":"Kopieer","copyAll":"Alles kopiëren","copied":"Gekopieerd","copyFail":"Kopiëren lukte niet. Selecteer de tekst en kopieer ze zelf."}</script>
+<script src="../../assets/tools.js?v=1" defer></script>
+</body>
+</html>

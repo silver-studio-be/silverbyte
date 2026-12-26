@@ -1,0 +1,90 @@
+/* Free tools: only what site.css does not have. Same tokens, radii and spacing. */
+.tl-hero{padding-top:clamp(40px,5vw,72px)}
+.tl-hero h1{max-width:22em}
+.tl-hero .lead{margin-top:20px}
+.tl-hero .lead,.page-hero .lead,.tl-card p{text-wrap:pretty}
+.nw{white-space:nowrap}
+
+/* the tool: input on the left, result on the right */
+.tl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:start;margin-top:clamp(32px,4vw,52px);padding:20px;border-radius:28px;background:var(--soft)}
+.tl-in{display:grid;gap:20px;padding:clamp(12px,1.6vw,20px)}
+.tl-in label{display:grid;gap:8px;font-weight:600;font-size:.9375rem}
+.tl-in input,.tl-in select{width:100%;min-width:0;min-height:52px;padding:13px 16px;border:1px solid #8e98a8;border-radius:12px;background:#fff;color:var(--ink);font:500 1.0625rem/1.4 var(--font);font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s}
+.tl-in select{-webkit-appearance:none;appearance:none;padding-right:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%235b667a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/18px}
+.tl-in input:focus-visible,.tl-in select:focus-visible{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(43,89,255,.18)}
+.tl-in input[aria-invalid]{border-color:#b42318}
+.tl-in input[aria-invalid]:focus-visible{box-shadow:0 0 0 4px rgba(180,35,24,.16)}
+.tl-in.pairs{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.tl-in .btn{justify-self:start}
+.tl-in.pairs .btn{grid-column:1/-1}
+
+.tl-res{min-width:0;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.tl-out{max-height:620px;overflow:auto;padding:clamp(18px,2.2vw,28px) clamp(18px,2.2vw,28px) clamp(8px,1.4vw,18px)}
+.tl-h{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:32px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.tl-h h2{font-size:.9375rem;font-weight:600;letter-spacing:0;line-height:1.4;color:var(--mute)}
+.tl-rows+.tl-h,.tl-msg+.tl-h{margin-top:32px}
+.tl-rows li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:4px 16px;align-items:center;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tl-rows li:last-child{border-bottom:0}
+.tl-rows .l{color:var(--mute);font-size:1rem;line-height:1.35}
+.tl-rows .v{grid-column:2;font-weight:600;letter-spacing:-.005em;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tl-rows .v small{display:block;font-weight:400;font-size:.9375rem;letter-spacing:0;color:var(--mute)}
+.tl-rows .v:only-child{grid-column:1/-1}
+.tl-rows.bare li{grid-template-columns:minmax(0,1fr) auto}
+.tl-rows.bare .v{grid-column:1}
+[data-tool=subnet-calculator] li:first-child .v,[data-tool=transfer-time] li:first-child .v,[data-tool=password-strength] li:first-child .v{font-size:1.375rem;letter-spacing:-.02em}
+.tl-copy{display:inline-grid;place-items:center;width:44px;height:44px;margin:-2px -8px -2px 0;border:0;border-radius:12px;background:none;color:var(--mute);cursor:pointer;transition:background-color .2s,color .2s}
+.tl-copy:hover{background:var(--soft);color:var(--accent)}
+.tl-all{border:0;padding:6px 0;background:none;color:var(--accent-d);font:600 .9375rem/1.3 var(--font);cursor:pointer;white-space:nowrap}
+.tl-all:hover{text-decoration:underline;text-underline-offset:3px}
+.tl-copy.ok,.tl-all.ok{color:var(--accent)}
+.tl-msg{padding:18px 0 4px;color:var(--mute)}
+.tl-meter{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
+.tl-meter i{height:6px;border-radius:3px;background:var(--line)}
+.tl-meter.l0 i:first-child,.tl-meter.l1 i:nth-child(-n+2),.tl-meter.l2 i{background:var(--accent)}
+.tl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tl-faq{margin-top:44px}
+.tl-faq summary{font-size:1.125rem}
+
+/* on tablets the chat button lies on the FR button of the open menu */
+.menu-open .sbc{visibility:hidden}
+
+/* cards */
+.tl-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tl-cards.seven{margin-top:clamp(40px,5vw,64px)}
+.tl-cards.seven li:first-child,.tl-cards.seven li:last-child{grid-column:span 2}
+.tl-card{position:relative;display:flex;flex-direction:column;height:100%;padding:28px;border-radius:24px;background:var(--soft);color:var(--ink);text-decoration:none;transition:background-color .35s,transform .45s var(--ease)}
+.tl-card:hover{background:#eef0f4;transform:translateY(-4px)}
+.tl-card .mic{flex:none;width:44px;height:44px;border-radius:13px;background:#fff;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;color:var(--accent)}
+.tl-card h3{margin-top:28px;padding-right:8px}
+.tl-card p{margin-top:8px;max-width:30em;color:var(--mute);font-size:1rem;line-height:1.5}
+.tl-card .go{position:absolute;top:28px;right:28px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;transition:background-color .3s,color .3s,transform .45s var(--ease)}
+.tl-card:hover .go{background:var(--accent);color:#fff;transform:rotate(-45deg)}
+
+/* shop and app lines */
+.tl-shop a.has-img{grid-template-columns:128px minmax(0,1fr) 24px}
+.tl-shop .name small,.tl-app .name small{display:block;margin-top:4px;font-weight:400;font-size:.9375rem;line-height:1.45;letter-spacing:0;color:var(--mute)}
+.tl-app{display:flex;align-items:center;gap:20px;min-height:100px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl-app img{flex:none;width:72px;height:72px;border-radius:16px}
+.tl-app .name{font-weight:600;font-size:1.125rem;letter-spacing:-.01em}
+
+@media (max-width:860px){
+  .tl{grid-template-columns:minmax(0,1fr);gap:12px}
+  .tl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tl-cards.three li:last-child{grid-column:1/-1}
+  .tl-cards.seven li:last-child{grid-column:auto}
+}
+@media (max-width:620px){
+  .tl{margin-left:-10px;margin-right:-10px;padding:10px;border-radius:24px}
+  .tl-out{max-height:none}
+  .tl-rows li{grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+  .tl-rows .l,.tl-rows .v{grid-column:1}
+  .tl-rows .l{font-size:.9375rem}
+  .tl-copy{grid-column:2;grid-row:1/span 2}
+  .bare .tl-copy{grid-row:1}
+  .tl-cards{grid-template-columns:minmax(0,1fr);gap:12px}
+  .tl-cards.seven li:first-child{grid-column:auto}
+  .tl-card{padding:22px 24px}
+  .tl-card .go{top:22px;right:22px}
+  .tl-card h3{margin-top:18px}
+  .tl-shop a.has-img{grid-template-columns:96px minmax(0,1fr) 20px}
+}
