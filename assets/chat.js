@@ -1,4 +1,4 @@
-/* Byte, SilverByte assistant (automatic). Plain JS, no cookies, no storage. Styles injected here (no cache mismatch). Unanswered questions are reported anonymously via Web3Forms.
+/* Byte, SilverByte assistant (automatic). Plain JS, no cookies, no storage. Styles injected here (no cache mismatch).
    Answers come from fixed texts below. A message is only sent when the visitor fills in the
    hand-off form and presses send; it goes to the same Web3Forms endpoint as the contact form. */
 (function(){
@@ -16,12 +16,12 @@
 
   var T={
     nl:{name:"Byte",badge:"Automatische assistent van SilverByte",open:"Stel een vraag",close:"Sluiten",
-      hello:"Hallo, ik ben Byte, de automatische assistent van SilverByte. Waarmee kan ik helpen?",anon:"Vragen zonder antwoord gaan anoniem naar SilverByte, zodat we beter kunnen helpen.",
+      hello:"Hallo, ik ben Byte, de automatische assistent van SilverByte. Waarmee kan ik helpen?",notice:"Uw vraag blijft in uw browser, tenzij u ze zelf via het formulier naar SilverByte stuurt.",
       ph:"Typ uw vraag...",send:"Verstuur",
       guard:"Deel hier geen wachtwoorden, rekeningnummers of rijksregisternummer. Dit bericht is niet getoond.",
       chips:[["Trage computer","slow"],["Microsoft 365","m365"],["Website","web"],["App op maat","app"],["Videomontage","video"],["Gratis offerte","quote"],["Met iemand praten","human"]],
       more:"Nog iets anders?",
-      fallback:"Daar heb ik geen duidelijk antwoord op. Wilt u dat iemand van SilverByte u persoonlijk antwoordt? Dan stuur ik uw vraag door.",
+      fallback:"Dat weet ik niet. Wilt u een persoonlijk antwoord? Controleer uw vraag hieronder en verstuur het formulier.",
       hf_intro:"Laat uw gegevens achter, dan antwoorden wij meestal binnen één werkdag.",
       hf_name:"Naam",hf_mail:"E-mailadres",hf_msg:"Uw vraag",hf_send:"Verstuur naar SilverByte",hf_cancel:"Annuleren",
       hf_note:"We gebruiken dit alleen om u te antwoorden. Het bericht gaat via Web3Forms, zonder cookies of trackers. Lees ons",hf_pl:"privacybeleid",
@@ -30,12 +30,12 @@
       sending:"Bezig met versturen...",
       more_link:"Meer info"},
     en:{name:"Byte",badge:"SilverByte's automatic assistant",open:"Ask a question",close:"Close",
-      hello:"Hi, I'm Byte, SilverByte's automatic assistant. How can I help?",anon:"Questions I cannot answer go to SilverByte anonymously, so we can improve.",
+      hello:"Hi, I'm Byte, SilverByte's automatic assistant. How can I help?",notice:"Your question stays in your browser unless you send it to SilverByte using the form.",
       ph:"Type your question...",send:"Send",
       guard:"Please do not share passwords, bank numbers or ID numbers here. That message was not shown.",
       chips:[["Slow computer","slow"],["Microsoft 365","m365"],["Website","web"],["Custom app","app"],["Video editing","video"],["Free quote","quote"],["Talk to a person","human"]],
       more:"Anything else?",
-      fallback:"I do not have a clear answer to that. Would you like a personal reply from SilverByte? I can pass your question on.",
+      fallback:"I can’t answer that. For a personal reply, check your question below and send the form.",
       hf_intro:"Leave your details and we usually reply within one working day.",
       hf_name:"Name",hf_mail:"Email address",hf_msg:"Your question",hf_send:"Send to SilverByte",hf_cancel:"Cancel",
       hf_note:"We only use this to reply to you. The message goes through Web3Forms, with no cookies or trackers. Read our",hf_pl:"privacy policy",
@@ -44,12 +44,12 @@
       sending:"Sending...",
       more_link:"More info"},
     fr:{name:"Byte",badge:"Assistant automatique de SilverByte",open:"Poser une question",close:"Fermer",
-      hello:"Bonjour, je suis Byte, l'assistant automatique de SilverByte. Comment puis-je aider ?",anon:"Les questions sans réponse sont transmises anonymement à SilverByte pour nous améliorer.",
+      hello:"Bonjour, je suis Byte, l'assistant automatique de SilverByte. Comment puis-je aider ?",notice:"Votre question reste dans votre navigateur, sauf si vous l’envoyez à SilverByte via le formulaire.",
       ph:"Écrivez votre question...",send:"Envoyer",
       guard:"Ne partagez pas ici de mots de passe, numéros de compte ou numéros d'identité. Ce message n'a pas été affiché.",
       chips:[["Ordinateur lent","slow"],["Microsoft 365","m365"],["Site web","web"],["Application","app"],["Montage vidéo","video"],["Devis gratuit","quote"],["Parler à quelqu'un","human"]],
       more:"Autre chose ?",
-      fallback:"Je n'ai pas de réponse claire à cela. Souhaitez-vous une réponse personnelle de SilverByte ? Je peux transmettre votre question.",
+      fallback:"Je n’ai pas la réponse. Pour recevoir une réponse personnalisée, vérifiez votre question ci-dessous et envoyez le formulaire.",
       hf_intro:"Laissez vos coordonnées, nous répondons en général en un jour ouvrable.",
       hf_name:"Nom",hf_mail:"Adresse e-mail",hf_msg:"Votre question",hf_send:"Envoyer à SilverByte",hf_cancel:"Annuler",
       hf_note:"Nous l'utilisons uniquement pour vous répondre. Le message passe par Web3Forms, sans cookies ni traceurs. Lisez notre",hf_pl:"politique de confidentialité",
@@ -76,7 +76,7 @@
    {id:"area",k:["waar","regio","ter plaatse","op afstand","afstand","gebied","provincie","belgie","brussel","antwerpen","gent","brugge","kortrijk","roeselare","oostende","knokke","kom je","komen jullie","verplaatsen","buitenland"],a:"We werken ter plaatse in heel België wanneer het werk dat vraagt, en op afstand overal, ook in het buitenland.",l:"contact"},
    {id:"lang",k:["taal","talen","nederlands","engels","frans","english","francais"],a:"U kunt ons schrijven in het Nederlands, Engels of Frans. Dit gesprek en de website zijn beschikbaar in die drie talen.",l:"home"},
    {id:"how",k:["hoe werken","aanpak","werkwijze","hoe gaat","proces","starten","beginnen","stappen","hoe snel","reactie","antwoord","wanneer"],a:"Vier stappen: kennismaking (gratis), controle en voorstel met prijs, uitvoering, en een kort verslag in gewone taal. Elk bericht krijgt meestal binnen één werkdag antwoord.",l:"home"},
-   {id:"priv",k:["privacy","gegevens","cookies","gdpr","avg","tracker"],a:"We gebruiken geen cookies of trackers. Uw gegevens gebruiken we alleen om u te antwoorden. Deze chat bewaart niets.",l:"privacy"},
+   {id:"priv",k:["privacy","gegevens","cookies","gdpr","avg","tracker"],a:"Byte gebruikt geen cookies of trackers. Alleen als u het formulier verstuurt, ontvangt SilverByte via Web3Forms uw naam, e-mailadres en bericht.",l:"privacy"},
    {id:"buy",k:["bestellen","kopen","fiverr","gumroad","pakket","pakketten","digitale","digitaal","product","producten","checklist","poster","posters"],a:"Enkele vaste pakketten en digitale producten bestelt u rechtstreeks online via Fiverr of Gumroad.",l:"order"},
    {id:"who",k:["wie zijn","over jullie","over ons","bedrijf","silverbyte","ervaring","wat doen"],a:"SilverByte levert IT en AI: IT-support, Microsoft 365, netwerk en beveiliging, chatbots en automatisering, websites en video, voor bedrijven en particulieren.",l:"services"},
    {id:"hi",k:["hallo","hoi","goedendag","goeiedag","dag","hey","goedemorgen","goedemiddag"],a:"Hallo! Waarmee kan ik helpen?"},
@@ -97,7 +97,7 @@
    {id:"area",k:["where","area","region","on site","onsite","remote","remotely","location","belgium","brussels","antwerp","ghent","bruges","bruges","kortrijk","ostend","come to","do you come","travel","abroad"],a:"We work on site across Belgium when the job needs it, and remotely anywhere, also abroad.",l:"contact"},
    {id:"lang",k:["language","languages","dutch","english","french","nederlands","francais","speak"],a:"You can write to us in Dutch, English or French. The website and this chat are available in those three languages.",l:"home"},
    {id:"how",k:["how do you work","how it works","approach","process","get started","start","steps","how fast","how long","reply","response","when"],a:"Four steps: a first talk (free), a check and proposal with a price, the work itself, and a short report in plain language. Every message usually gets an answer within one working day.",l:"home"},
-   {id:"priv",k:["privacy","data","cookies","gdpr","tracker","tracking"],a:"We use no cookies or trackers. We use your details only to reply to you. This chat stores nothing.",l:"privacy"},
+   {id:"priv",k:["privacy","data","cookies","gdpr","tracker","tracking"],a:"Byte uses no cookies or trackers. SilverByte receives your name, email address and message via Web3Forms only when you submit the form.",l:"privacy"},
    {id:"buy",k:["order","buy","fiverr","gumroad","package","packages","digital","product","products","kit","checklist","poster","posters","purchase"],a:"A few fixed packages and digital products can be ordered directly online through Fiverr or Gumroad.",l:"order"},
    {id:"who",k:["who are you","about you","about us","company","silverbyte","experience","what do you do"],a:"SilverByte provides IT and AI: IT support, Microsoft 365, network and security, chatbots and automation, websites and video, for businesses and private people.",l:"services"},
    {id:"hi",k:["hello","hi","hey","good morning","good afternoon","good evening"],a:"Hello! How can I help?"},
@@ -118,7 +118,7 @@
    {id:"area",k:["region","sur place","a distance","zone","belgique","bruxelles","anvers","gand","bruges","courtrai","ostende","venez-vous","deplacer","etranger"],a:"Nous intervenons sur place partout en Belgique quand le travail le demande, et à distance depuis n'importe où, y compris à l'étranger.",l:"contact"},
    {id:"lang",k:["langue","langues","neerlandais","anglais","francais","dutch","english","parlez"],a:"Vous pouvez nous écrire en néerlandais, anglais ou français. Le site et ce chat existent dans ces trois langues.",l:"home"},
    {id:"how",k:["comment travaillez","methode","demarche","processus","commencer","etapes","combien de temps","delai","reponse","quand"],a:"Quatre étapes : un premier échange (gratuit), un contrôle et une proposition avec prix, l'exécution, puis un court rapport en langage simple. Chaque message reçoit en général une réponse en un jour ouvrable.",l:"home"},
-   {id:"priv",k:["confidentialite","donnees","cookies","rgpd","traceur","vie privee"],a:"Nous n'utilisons ni cookies ni traceurs. Vos données servent uniquement à vous répondre. Ce chat ne conserve rien.",l:"privacy"},
+   {id:"priv",k:["confidentialite","donnees","cookies","rgpd","traceur","vie privee"],a:"Byte n’utilise ni cookies ni traceurs. SilverByte reçoit votre nom, votre adresse e-mail et votre message via Web3Forms uniquement si vous envoyez le formulaire.",l:"privacy"},
    {id:"buy",k:["commander","acheter","fiverr","gumroad","forfait","forfaits","numerique","numériques","produit","produits","checklist","poster","affiche"],a:"Quelques forfaits fixes et produits numériques se commandent directement en ligne via Fiverr ou Gumroad.",l:"order"},
    {id:"who",k:["qui etes","a propos","entreprise","silverbyte","experience","que faites"],a:"SilverByte propose IT et IA : support informatique, Microsoft 365, réseau et sécurité, chatbots et automatisation, sites web et vidéo, pour entreprises et particuliers.",l:"services"},
    {id:"hi",k:["bonjour","salut","bonsoir","coucou","hello"],a:"Bonjour ! Comment puis-je aider ?"},
@@ -196,16 +196,8 @@
     if(!forceId)lastQ=q;
     setTimeout(function(){
       if(it){say(it.a,"bot",it.l);if(it.human)offerHuman(false);else setChips(T.chips);}
-      else{say(T.fallback,"bot");report(q);offerHuman(true);}
+      else{say(T.fallback,"bot");offerHuman(true);}
     },260);
-  }
-  var sent=0;
-  function report(q){
-    if(!q||sent>=3)return;sent++;
-    var clean=String(q).replace(/[^\s@]+@[^\s@]+/g,"[e-mail]").replace(/\+?\d[\d\s.\/-]{6,}\d/g,"[nummer]").slice(0,300);
-    try{var fd=new FormData();fd.append("access_key",KEY);fd.append("subject","Byte: vraag zonder antwoord ("+L+")");fd.append("from_name","Byte chat (anoniem)");
-      fd.append("message","Vraag: "+clean+"\nPagina: "+location.pathname);fd.append("botcheck","");
-      fetch(ENDPOINT,{method:"POST",body:fd,headers:{Accept:"application/json"}}).catch(function(){});}catch(e){}
   }
   function offerHuman(fromFallback){
     if(!fromFallback){setChips(T.chips);}
@@ -244,7 +236,7 @@
 
   function open(){
     panel.hidden=false;btn.setAttribute("aria-expanded","true");root.classList.add("is-open");
-    if(!started){started=true;say(T.hello,"bot");var an=el("p","sbc-anon",T.anon);an.style.cssText="margin:2px 4px 0;font-size:.75rem;line-height:1.35;color:#5b6475";log.appendChild(an);setChips(T.chips);}
+    if(!started){started=true;say(T.hello,"bot");var notice=el("p","sbc-notice",T.notice);notice.style.cssText="margin:2px 4px 0;font-size:.75rem;line-height:1.35;color:#5b6475";log.appendChild(notice);setChips(T.chips);}
     setTimeout(function(){inp.focus();},50);
   }
   function close(){panel.hidden=true;btn.setAttribute("aria-expanded","false");root.classList.remove("is-open");btn.focus();}
