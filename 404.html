@@ -10,6 +10,7 @@
 <script>/* the site can live at the domain root or in a project folder */
 (function(){var m=/\.github\.io$/.test(location.hostname)?"/"+location.pathname.split("/")[1]:"";if(!m)return;
 var f=function(){[].forEach.call(document.querySelectorAll("[data-r]"),function(e){e.setAttribute("href",m+e.getAttribute("href"));e.removeAttribute("data-r");});};f();document.addEventListener("DOMContentLoaded",f);})();</script>
+<link rel="stylesheet" href="assets/refresh.css?v=1">
 </head>
 <body>
 <main class="error">

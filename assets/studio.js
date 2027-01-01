@@ -7,16 +7,30 @@
     }
   });
 
-  const panel = document.querySelector('.sb-model');
-  const controls = panel.querySelector('.sb-switch');
-  const buttons = controls.querySelectorAll('button');
-  controls.hidden = false;
-  buttons.forEach(button => button.addEventListener('click', () => {
-    panel.dataset.active = button.dataset.layer;
-    panel.querySelector('.sb-example').textContent = button.dataset.example;
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-  }));
-
+  const panel = document.querySelector('.requests');
+  const play = panel.querySelector('.play');
+  const next = panel.querySelector('.next');
+  const items = [...panel.querySelectorAll('li')];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0, timer;
+  function advance() {
+    items[index].hidden = true;
+    index = (index + 1) % items.length;
+    items[index].hidden = false;
+  }
+  function setPlaying(on) {
+    clearInterval(timer);
+    panel.classList.toggle('paused', !on);
+    play.textContent = on ? 'Ⅱ' : '▶';
+    play.setAttribute('aria-label', on ? play.dataset.stop : play.dataset.start);
+    panel.querySelector('ul').setAttribute('aria-live', on ? 'off' : 'polite');
+    if (on) timer = setInterval(advance, 5200);
+  }
+  play.onclick = () => setPlaying(panel.classList.contains('paused'));
+  next.onclick = () => { setPlaying(false); advance(); };
+  motion.addEventListener('change', () => setPlaying(!motion.matches));
+  setPlaying(!motion.matches);
+  panel.querySelector('.sample-buttons').hidden = false;
   // Bring the chosen service into a fresh inquiry, always preserving the visitor's edits.
   const message = document.querySelector('#contact textarea[data-interest]');
   let suggestion = '';
